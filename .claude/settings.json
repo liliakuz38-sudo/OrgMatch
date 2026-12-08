@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(/data/**)",
+      "Edit(/data/**)",
+      "Read(/Результаты/**)",
+      "Edit(/Результаты/**)",
+      "Read(/work/**)",
+      "Edit(/work/**)",
+      "Read(/settings.json)",
+      "Edit(/settings.json)"
+    ]
+  }
+}

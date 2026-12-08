@@ -1,0 +1,1360 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Эталон — сверка названий организаций</title>
+<style>
+:root{--bg:#ffffff;--card:#fff;--line:#e3e5e8;--text:#1b2433;--mute:#5f6b7e;--accent:#2f7d6b;--accent-soft:#e1f0ea;
+--side:#f4f5f7;--side-2:#ffffff;--side-text:#374151;--side-mute:#6b7280;--side-line:#e3e5e8;--side-strong:#111827;--ok:#2e7d32;--ok-soft:#e5f3e2;--warn:#a15c00;--warn-soft:#fff3d6;--bad:#b3261e;--bad-soft:#fde8e6;--grey-soft:#eef0f4;--lvl:#fff2cc}
+*{box-sizing:border-box}
+input[type=checkbox],input[type=radio]{accent-color:#4b5563}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 "Segoe UI",system-ui,sans-serif}
+.side{position:fixed;left:0;top:0;bottom:0;width:232px;background:var(--side);color:var(--side-text);border-right:1px solid var(--side-line);display:flex;flex-direction:column;z-index:6}
+.brand{display:flex;align-items:center;gap:11px;padding:18px 16px 16px}
+.logo{width:40px;height:40px;border-radius:10px;background:var(--accent);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo svg{width:25px;height:25px;fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.brand b{display:block;font-family:Georgia,Cambria,"Times New Roman",serif;font-size:26px;line-height:1.05;font-weight:700;color:#1d3b34}
+.brand small{display:block;color:var(--side-mute);font-size:11.5px;line-height:1.25;margin-top:3px}
+nav{flex:1;overflow:auto;padding:4px 10px}
+nav .grp{font-size:11px;color:var(--side-mute);text-transform:uppercase;letter-spacing:.06em;margin:14px 10px 6px}
+nav button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:9px 10px;border-radius:8px;color:var(--side-text);font:inherit;cursor:pointer;text-align:left;margin-bottom:2px}
+nav button svg{width:18px;height:18px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button:hover{background:rgba(255,255,255,.55);color:var(--side-strong)}
+nav button.on{background:var(--side-2);color:var(--side-strong);font-weight:600;box-shadow:inset 3px 0 0 #f0c66b}
+.sidefoot{border-top:1px solid var(--side-line);padding:12px 18px 14px}
+.meta{color:var(--side-mute);font-size:12px;line-height:1.5}
+.meta b{color:var(--side-strong);font-weight:600}
+.sidebtns{display:flex;gap:8px;margin-top:10px}
+.quit{display:flex;align-items:center;gap:8px;border:1px solid var(--side-line);background:none;color:var(--side-text);border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
+.quit:hover{background:#fff;color:var(--side-strong)}
+.sidebtns .quit{justify-content:center}.sidebtns .quit:not(.fold){flex:1}
+.fold{width:34px;padding:6px 0}.fold span{display:none}
+.fold svg{transition:transform .2s}
+body.folded .fold svg{transform:rotate(180deg)}
+.quit svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}
+.content{margin-left:232px;transition:margin-left .2s}
+main{max-width:1240px;margin:0 auto;padding:26px 28px 110px}
+h1{font-size:24px;margin:0 0 4px;letter-spacing:-.01em}
+h2{font-size:16px;margin:0 0 10px}
+.lead{color:var(--mute);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:16px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer;color:var(--text);text-decoration:none;display:inline-block}
+.btn:hover{border-color:#c5ccd8;background:#fafbfc}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.btn.primary:hover{background:#276a5b;border-color:#276a5b}
+.btn.small{padding:4px 9px;font-size:13px}
+.btn.ok{color:var(--ok);border-color:#bfe3d4}
+.btn.ghost{border-color:transparent;color:var(--mute)}
+.btn:disabled{opacity:.5;cursor:default}
+.drop{border:2px dashed #c5ccd8;border-radius:12px;padding:34px 20px;text-align:center;color:var(--mute);background:var(--card)}
+.drop.over{border-color:var(--accent);background:var(--accent-soft)}
+.drop b{color:var(--text);font-size:16px;display:block;margin-bottom:6px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.grow{flex:1}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mute)}
+select,input[type=text],input[type=number],input[type=search]{font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--text)}
+.scroll{overflow:auto;border:1px solid var(--line);border-radius:8px;margin-top:12px;max-height:270px}
+table{border-collapse:collapse;width:100%}
+.pv td{padding:5px 9px;border-bottom:1px solid var(--line);white-space:nowrap;max-width:320px;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+.pv tr.hdr td{background:#f1f2f4;font-weight:600;cursor:pointer}
+.pv tr.above td{color:#a0a8b6}
+.pv td.sel{background:var(--accent-soft)}
+.pv tr.hdr td.sel{background:var(--accent);color:#fff}
+.pv td.n{color:#a0a8b6;text-align:right;width:34px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.stat .v{font-size:26px;font-weight:700;line-height:1.1}
+.stat .l{color:var(--mute);font-size:12px;margin-top:4px}
+.stat.ok .v{color:var(--ok)}.stat.user .v{color:#1565c0}.stat.warn .v{color:#c8650f}.stat.bad .v{color:#d32f2f}
+.progress{display:flex;height:8px;border-radius:6px;overflow:hidden;background:var(--grey-soft);margin-bottom:16px}
+.progress i{display:block}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 13px;cursor:pointer;font:inherit;color:var(--mute)}
+.tab.on{background:var(--text);border-color:var(--text);color:#fff}
+.tab span{opacity:.7;margin-left:4px}
+.rv{table-layout:fixed}
+.rv th{position:sticky;top:0;text-align:left;font-size:12px;color:var(--mute);font-weight:600;padding:9px 12px;border-bottom:1px solid var(--line);background:#fafbfc}
+.rv td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle;overflow-wrap:anywhere}
+.rv tr.done td{background:#fbfdfc}
+.raw{font-weight:600}
+.cnt{color:var(--mute);font-size:12px}
+.org{display:block}
+.org small{display:block;color:var(--mute);font-size:12px}
+.org.none{color:var(--mute);font-style:italic}
+.pick{border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:#fff;cursor:pointer;width:100%;text-align:left;font:inherit;color:inherit}
+.pick:hover{border-color:var(--accent)}
+.pick.blank{color:var(--accent);border-style:dashed}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;white-space:nowrap}
+.b-auto{background:var(--ok-soft);color:var(--ok)}.b-likely{background:var(--accent-soft);color:var(--side-strong)}
+.b-suggest,.b-ambiguous{background:var(--warn-soft);color:var(--warn)}.b-notfound{background:#fde4e3;color:#c62828}
+.b-user{background:#e3f0fd;color:#0d5bb5}.b-none{background:var(--grey-soft);color:var(--mute)}
+.b-lvl{background:var(--lvl);color:#7a5b00}
+.acts{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+.foot{position:fixed;left:232px;right:0;bottom:0;box-shadow:0 -2px 8px rgba(16,24,40,.06);background:var(--card);border-top:1px solid var(--line);z-index:4}
+.foot .in{max-width:1240px;margin:0 auto;padding:12px 28px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.foot .in > .grow{min-width:260px}
+.pager{display:flex;gap:8px;align-items:center;justify-content:center;padding:12px;color:var(--mute)}
+.cmpwrap{position:fixed;inset:0;background:#fff;z-index:30;display:flex;flex-direction:column}
+.cmptop{display:flex;gap:10px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.cmptop .ttl{font-size:16px;font-weight:600;flex:1;min-width:240px}
+.cmptop .ttl small{display:block;font-size:12px;font-weight:400;color:var(--mute)}
+.sw{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.sw button{border:0;background:#fff;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;color:var(--mute)}
+.sw button.on{background:var(--text);color:#fff}
+.cmpbody{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:12px 18px;min-height:0}
+.cmpside{display:flex;flex-direction:column;min-height:0;min-width:0}
+.cmpside h3{margin:0 0 6px;font-size:13px;color:var(--mute);font-weight:600}
+.cmppane{flex:1;overflow:auto;border:1px solid var(--line);border-radius:8px}
+.cmp{border-collapse:separate;border-spacing:0;table-layout:fixed}
+.cmp td,.cmp th{height:30px;vertical-align:middle;padding:0 8px;border-bottom:1px solid #eceef1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px;background:#fff;text-align:left}
+.cmp th{position:sticky;top:0;background:#f1f2f4;font-weight:600;z-index:2;color:#3d4757}
+.cmp .n{color:#9aa2ae;text-align:right}
+.cmp .stick{position:sticky;z-index:1}
+.cmp th.stick{z-index:3}
+.cmp td.oc{font-weight:600}
+.cmp td.ch{background:#fff2cc}
+.cmp tr.cur td{box-shadow:inset 0 2px 0 var(--accent),inset 0 -2px 0 var(--accent)}
+.cmpfoot{display:flex;gap:10px;align-items:center;padding:10px 18px;border-top:1px solid var(--line)}
+details.fl{padding:0;border-radius:8px;margin-bottom:10px}
+details.fl > summary{list-style:none;cursor:pointer;padding:8px 14px;margin:0;display:flex;align-items:center;gap:10px;font-weight:600;color:var(--text)}
+details.fl > summary::-webkit-details-marker{display:none}
+details.fl > summary::before{content:'';width:7px;height:7px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(-45deg);transition:transform .15s}
+details.fl[open] > summary::before{transform:rotate(45deg)}
+details.fl > summary small{font-weight:400;color:var(--mute);font-size:13px}
+details.fl .hint{padding:0 18px}
+.modal{position:fixed;inset:0;background:rgba(20,28,45,.45);display:flex;align-items:flex-start;justify-content:center;padding:5vh 16px;z-index:20}
+.dlg{background:var(--card);border-radius:14px;width:min(860px,100%);max-height:90vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.dlg .hd{padding:16px 18px 10px;border-bottom:1px solid var(--line)}
+.dlg .hd small{color:var(--mute)}
+.dlg .bd{padding:12px 18px;overflow:auto}
+.dlg .ft{padding:12px 18px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.sec{font-size:12px;color:var(--mute);margin:10px 0 6px;text-transform:uppercase;letter-spacing:.04em}
+.tree td{padding:6px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.tree .code{color:var(--mute);width:60px}
+.note{background:var(--accent-soft);color:var(--side-strong);border-radius:8px;padding:10px 12px;margin-bottom:14px}
+.err{background:var(--bad-soft);color:var(--bad);border-radius:8px;padding:10px 12px;margin-bottom:14px}
+#localbar{padding:0 28px}
+#localbar .warnmsg{max-width:1184px;margin:14px auto 0;display:flex;gap:12px;align-items:center}
+.warnmsg{background:var(--warn-soft);color:var(--warn);border-radius:8px;padding:10px 12px;margin-bottom:14px}
+.empty{padding:36px;text-align:center;color:var(--mute)}
+.hide{display:none}
+.okmsg{background:var(--ok-soft);color:var(--ok);border-radius:8px;padding:10px 12px;margin-bottom:14px}
+textarea{font:13px/1.5 Consolas,monospace;width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;resize:vertical}
+.fld{display:flex;flex-direction:column;gap:4px;margin-bottom:12px;font-size:12px;color:var(--mute)}
+.fld input,.fld select{width:100%}
+.tree tr:hover td{background:#fafbfc}
+.tree td.r{text-align:right;white-space:nowrap}
+.hint{color:var(--mute);font-size:13px;margin:6px 0 12px}
+/* цепочка иерархии: каждое звено можно выбрать */
+.cand{border:1px solid var(--line);border-radius:10px;padding:6px 8px;margin-bottom:6px;background:#fff;display:flex;align-items:center;gap:8px}
+.cand .pc{margin-left:auto;color:var(--mute);font-size:12px;white-space:nowrap;padding-left:8px}
+.chain{display:flex;flex-wrap:wrap;align-items:stretch;gap:2px}
+.chain .arr{color:#b6bdc9;align-self:center;padding:0 1px}
+.seg{border:1px solid transparent;background:none;border-radius:7px;padding:3px 8px;font:inherit;color:inherit;cursor:pointer;text-align:left;line-height:1.25;transition:background .12s,border-color .12s,color .12s}
+.seg small{display:block;font-size:10.5px;color:var(--mute);text-transform:uppercase;letter-spacing:.03em}
+.seg.low{color:#8a93a3}
+.seg.sugg{background:var(--accent-soft);border-color:#93d2bb;border-style:dashed}
+.seg:hover,.seg:focus-visible{background:var(--accent);border-color:var(--accent);color:#fff;outline:none}
+.seg:hover small,.seg:focus-visible small{color:#d5efe5}
+.seg.static{cursor:default}
+.seg.static:hover{background:none;border-color:transparent;color:inherit}
+.seg.static:hover small{color:var(--mute)}
+.chain-text{font-size:12px;color:var(--mute)}
+.lvlcell{background:var(--lvl)}
+tr.chg td{background:#fff7d6}
+tr.chg td.new{font-weight:600}
+.modes{display:flex;gap:14px;align-items:center}
+.modes label{display:flex;gap:5px;align-items:center;cursor:pointer}
+.admin-list li{margin:4px 0}
+details>summary{cursor:pointer;color:var(--accent);margin:6px 0}
+@media(max-width:900px){.side{width:64px}.sidebtns{flex-direction:column}.brand div:not(.logo),nav .grp,nav button span,.sidefoot .meta,.quit span{display:none}
+  .brand{padding:16px 12px}nav button{justify-content:center}.sidefoot{padding:12px}.content{margin-left:64px}.foot{left:64px}}
+body.folded .side{width:64px}
+body.folded .brand div:not(.logo),body.folded nav .grp,body.folded nav button span,body.folded .sidefoot .meta,body.folded .quit span{display:none}
+body.folded .brand{padding:16px 12px}body.folded nav button{justify-content:center}body.folded .sidefoot{padding:12px}
+body.folded .sidebtns{flex-direction:column}body.folded .content{margin-left:64px}body.folded .foot{left:64px}
+</style>
+</head>
+<body>
+<aside class="side">
+  <div class="brand"><div class="logo"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/></svg></div><div><b>Эталон</b><small>сверка названий организаций</small></div></div>
+  <nav id="nav"></nav>
+  <div class="sidefoot"><div class="meta" id="meta"></div>
+    <div class="sidebtns">
+    <button class="quit fold" id="fold" title="Свернуть панель"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg><span>Свернуть</span></button>
+    <button class="quit" id="quit" title="Остановить программу"><svg viewBox="0 0 24 24"><path d="M12 3v9"/><path d="M6.3 7.5a8 8 0 1 0 11.4 0"/></svg><span>Завершить</span></button></div></div>
+</aside>
+<div class="content">
+<div id="localbar"></div>
+<main id="main"></main>
+</div>
+<div id="foot"></div>
+<div id="modal"></div>
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PAGE = 100;
+const METHOD = {memory:'из памяти', exact:'точное совпадение', words:'те же слова', glue:'слитное написание',
+  synonym:'по словарю синонимов', acronym:'по первым буквам', person:'похоже на ФИО', fuzzy:'похожее название', ambiguous:'несколько организаций', none:'не найдено'};
+const LEVEL_NAME = {1:'ур. 1', 2:'ур. 2', 3:'ур. 3 · организация', 4:'ур. 4 · филиал'};
+const S = {view:'files', files:[], items:[], rows:0, filter:'review', q:'', page:0, orgs:[], state:{},
+  result:null, busy:'', error:'', notice:'', memory:[], orgQ:'', orgFilter:'ids', memQ:'', imp:null, dicts:null,
+  plan:null, planQ:'', mode:'fix', settings:null};
+try{ S.mode = localStorage.getItem('orgmatch-mode') || 'fix'; }catch(e){}
+function setFold(on){
+  document.body.classList.toggle('folded', on);
+  const b = document.getElementById('fold');
+  if(b){ b.title = on ? 'Развернуть панель' : 'Свернуть панель'; b.querySelector('span').textContent = on ? 'Развернуть' : 'Свернуть'; }
+  try{ localStorage.setItem('etalon-fold', on ? '1' : ''); }catch(e){}
+}
+try{ setFold(localStorage.getItem('etalon-fold') === '1'); }catch(e){}
+const isAdmin = () => !!S.state.is_admin;
+let PICK = null, FORM = null;     // открытое окно выбора / форма организации
+let MAIN = null;                  // справочник: {byNid, byCode, byPath, list}
+
+async function api(path, body, raw){
+  const opt = body === undefined ? {} : raw ? raw : {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)};
+  const r = await fetch(path, opt);
+  const j = await r.json();
+  if(!r.ok) throw new Error(j.error || 'Ошибка');
+  return j;
+}
+const pkey = (path, plv) => plv.join('.') + '|' + path.join('\u0001');
+function makeCtx(list){
+  const ctx = {list, byNid:{}, byCode:{}, byPath:{}};
+  list.forEach(e => { ctx.byNid[e.nid] = e; if(e.code != null) ctx.byCode[e.code] = e;
+    if(e.kind === 'structure' && e.path) ctx.byPath[pkey(e.path, e.plv)] = e; });
+  return ctx;
+}
+async function loadBase(){
+  S.state = await api('/api/state');
+  S.orgs = await api('/api/orgs');
+  MAIN = makeCtx(S.orgs);
+}
+function ancestors(e, ctx){   // записи цепочки от верхнего уровня до самой записи
+  if(e.kind !== 'structure' || !e.path) return [e];
+  const out = [];
+  for(let k = 1; k <= e.path.length; k++) out.push(ctx.byPath[pkey(e.path.slice(0, k), e.plv.slice(0, k))] || {name:e.path[k - 1], plv:e.plv.slice(0, k), nid:null});
+  return out;
+}
+const lvlName = e => e.kind === 'external' ? 'сторонняя' : e.kind === 'pending' ? 'на сверке' : (LEVEL_NAME[e.plv[e.plv.length - 1]] || '');
+const chainText = (e, ctx = MAIN) => ancestors(e, ctx).slice(0, -1).map(a => a.name).join(' → ');
+function orgHtml(nid, ctx = MAIN){
+  if(nid === 'none') return '<span class="org none">Нет в справочнике</span>';
+  const e = ctx.byNid[nid];
+  if(!e) return '<span class="org none">—</span>';
+  const chain = chainText(e, ctx);
+  return `<span class="org">${esc(e.name)}<small>${e.code != null ? 'ID ' + esc(e.code) : 'ID будет присвоен'}${e.abbr ? ' · ' + esc(e.abbr) : ''} · ${esc(lvlName(e))}${chain ? ' · ' + esc(chain) : ''}${e.active === false ? ' · нет в текущей структуре' : ''}</small></span>`;
+}
+/* цепочка, где каждое звено — кнопка выбора; suggested — звено, которое предлагает программа */
+function chainHtml(nid, ctx, suggested, clickable = true){
+  const e = ctx.byNid[nid];
+  if(!e) return '';
+  return '<div class="chain">' + ancestors(e, ctx).map((a, i, arr) => {
+    const lv = a.plv ? a.plv[a.plv.length - 1] : 0;
+    const cap = a.kind === 'external' ? 'сторонняя' : a.kind === 'pending' ? 'на сверке' : (LEVEL_NAME[lv] || '');
+    const can = clickable && a.nid;
+    const cls = ['seg', lv && lv <= 2 ? 'low' : '', a.nid && a.nid === suggested ? 'sugg' : '', can ? '' : 'static'].join(' ');
+    const title = can ? `Выбрать: ${cap} «${a.name}»` : '';
+    return (i ? '<span class="arr">›</span>' : '') + `<button class="${cls}" ${can ? `data-choose="${esc(a.nid)}"` : 'tabindex="-1"'} title="${esc(title)}"><small>${esc(cap)}${a.code != null ? ' · ID ' + esc(a.code) : ''}</small>${esc(a.name)}</button>`;
+  }).join('') + '</div>';
+}
+
+/* ---------- навигация ---------- */
+const svg = d => `<svg viewBox="0 0 24 24">${d}</svg>`;
+const ICON = {
+  files: svg('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>'),
+  review: svg('<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>'),
+  result: svg('<path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/>'),
+  orgs: svg('<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/>'),
+  memory: svg('<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/>'),
+  dicts: svg('<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/>'),
+  settings: svg('<path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/>'),
+};
+function nav(){
+  // группа 1 — шаги обработки, группа 2 — данные программы
+  const groups = [['Обработка', [['files','1. Файлы'],['review','2. Проверка'],['result','3. Результат']]],
+                  ['Данные', [['orgs','Справочник'],['memory','Память'],['dicts','Словари'],['settings','Настройки']]]];
+  $('#nav').innerHTML = groups.map(([g, items]) => `<div class="grp">${g}</div>` + items.map(t =>
+    `<button data-view="${t[0]}" class="${S.view===t[0]?'on':''}" title="${t[1]}">${ICON[t[0]]}<span>${t[1]}</span></button>`).join('')).join('');
+  $('#meta').innerHTML = `${S.state.user ? `<b>${esc(S.state.user)}</b>${S.state.is_admin ? ' · администратор' : ''}<br>` : ''}${S.state.shared ? 'общие данные' : 'данные на этом ПК'}<br>С ID: ${S.state.with_id ?? 0} · Память: ${S.state.variants ?? 0}`;
+}
+/* архивные копии базы в закрытую папку администратора */
+function archiveBar(){
+  const a = S.archive;
+  if(!isAdmin() || !S.state.shared || !a) return '';
+  if(!a.dir) return `<div class="warnmsg"><span style="flex:1"><b>Не настроена папка для архивных копий базы.</b> Общая папка открыта для всех — раз в месяц программа будет сама копировать базу в закрытое место.</span><button class="btn small" data-view="settings">Настроить</button></div>`;
+  if(a.due || a.error) return `<div class="warnmsg"><span style="flex:1"><b>${a.last ? `Архивной копии базы больше месяца (последняя — ${esc(a.last)}).` : 'Архивной копии базы ещё нет.'}</b> ${esc(a.error || '')}</span><button class="btn small" id="archiveNow">Сделать копию сейчас</button></div>`;
+  return '';
+}
+async function loadArchive(auto){
+  if(!isAdmin()) { S.archive = null; return; }
+  try{
+    S.archive = await api('/api/archive/status', {auto});
+    if(S.archive.made) S.notice = `Сделана архивная копия базы: ${S.archive.made} (${S.archive.dir}).`;
+  }catch(e){ S.archive = {dir:'', error:e.message}; }
+}
+async function archiveNow(){
+  try{ S.archive = await api('/api/archive/make', {}); S.error = ''; S.notice = `Архивная копия сделана: ${S.archive.made} (${S.archive.dir}).`; }
+  catch(e){ S.error = e.message; if(S.archive) S.archive.error = e.message; }
+  render();
+}
+async function saveArchiveDir(){
+  try{
+    S.archive = await api('/api/archive/set', {path:$('#archiveDir').value.trim()}); S.error = '';
+    S.notice = S.archive.dir ? (S.archive.made ? `Папка сохранена. Первая архивная копия сделана: ${S.archive.made}.` : 'Папка для архивных копий сохранена.') : 'Архивные копии отключены.';
+  }catch(e){ S.error = e.message; }
+  render();
+}
+function archiveHtml(){
+  const a = S.archive || {};
+  return `<div class="card"><h2>Архивные копии</h2>
+    <p class="hint">Общая папка открыта для всех, поэтому базу стоит хранить ещё и в закрытом месте — например, на своём диске. Раз в ${a.every || 30} дней, при запуске программы у администратора, база (справочник, память, словари) сама копируется в эту папку одним архивом. Хранятся копии за 24 месяца. Папка указывается на этом компьютере — у второго администратора может быть своя.</p>
+    <div class="row"><input type="text" id="archiveDir" placeholder="например, D:\\Мои документы\\Эталон-архив" style="flex:1;min-width:320px" value="${esc(a.dir || '')}">
+      <button class="btn primary" id="archiveSave">Сохранить</button>
+      ${a.dir ? '<button class="btn" id="archiveNow">Сделать копию сейчас</button>' : ''}</div>
+    ${a.dir ? `<p style="margin:12px 0 0">Последняя копия: <b>${a.last ? esc(a.last) + ' (' + esc(a.last_file) + ')' : 'ещё не было'}</b>${a.count ? ` · всего копий: ${a.count}` : ''}${a.available === false ? ' · <span class="badge b-none">папка недоступна</span>' : ''}</p>` : ''}
+    ${a.error ? `<div class="err" style="margin:12px 0 0">${esc(a.error)}</div>` : ''}</div>`;
+}
+function go(view, notice = ''){ S.view = view; S.error=''; S.notice = notice; render(); window.scrollTo(0,0); }
+function render(){
+  nav();
+  $('#localbar').innerHTML = S.state.shared === false && S.view !== 'settings'
+    ? `<div class="warnmsg"><span style="flex:1"><b>Вы работаете с данными на этом ПК — они не общие.</b> Решения не попадут в общую базу коллег. Если общая папка есть, подключите её в «Настройках».</span><button class="btn small" data-view="settings">Настройки</button></div>` : '';
+  $('#localbar').innerHTML += S.view !== 'settings' ? archiveBar() : '';
+  if(S.state.update && S.view !== 'settings')
+    $('#localbar').innerHTML += `<div class="warnmsg"><span style="flex:1"><b>Есть обновление программы: версия ${esc(S.state.update.version)} от ${fmtD(S.state.update.date)}.</b> Установка займёт несколько секунд, данные не изменятся.</span><button class="btn small primary" id="updGo">Установить</button></div>`;
+  if(isAdmin() && S.state.todo > 0 && !['todo', 'update', 'settings'].includes(S.view))
+    $('#localbar').innerHTML += `<div class="warnmsg"><span style="flex:1"><b>Досверка структуры: осталось ${S.state.todo}.</b> ID этих организаций сохранены — сверять можно постепенно, по одной строке.</span><button class="btn small" id="todoGo">Продолжить</button></div>`;
+  $('#foot').innerHTML = '';
+  ({files:viewFiles, review:viewReview, result:viewResult, orgs:viewOrgs, memory:viewMemory, dicts:viewDicts,
+    import:viewImport, update:viewUpdate, todo:viewTodo, settings:viewSettings})[S.view]();
+}
+const alertHtml = () => (S.error ? `<div class="err">${esc(S.error)}</div>` : '') + (S.notice ? `<div class="okmsg">${esc(S.notice)}</div>` : '') + (S.busy ? `<div class="note">${esc(S.busy)}</div>` : '');
+
+/* ---------- шаг 1: файлы ---------- */
+function viewFiles(){
+  const ready = S.files.length && S.files.every(f => f.col > 0);
+  const noStruct = !S.state.structure;
+  $('#main').innerHTML = `<h1>Файлы</h1>
+  <p class="lead">Добавьте файлы Excel или Word и укажите столбец с названием организации. Исходные файлы не изменяются — результат сохраняется в копии.</p>
+  ${noStruct ? '<div class="warnmsg">Структура компании ещё не загружена. Загрузите её в разделе «Справочник» — иначе программа будет искать только среди сторонних организаций.</div>' : ''}
+  ${alertHtml()}
+  <div class="drop" id="drop"><b>Перетащите сюда файлы Excel или Word</b>
+    <div class="hint" style="margin:0">Excel: .xlsx, .xlsm · Word: .docx (названия ищутся в таблицах документа)</div>
+    <div class="row" style="justify-content:center;margin-top:12px">
+      <button class="btn primary" id="choose">Выбрать файлы</button>
+      ${S.state.demo ? `<button class="btn" id="demo">Открыть учебный пример</button>` : ""}
+    </div><input type="file" id="fileInput" accept=".xlsx,.xlsm,.docx" multiple class="hide"></div>
+  <div style="height:16px"></div>
+  ${S.files.map(fileCard).join('')}`;
+  if(S.files.length) $('#foot').innerHTML = `<div class="foot"><div class="in">
+    <span class="grow">${ready ? 'Файлов: ' + S.files.length : 'Выберите столбец с названием организации в каждом файле (щёлкните по заголовку столбца)'}</span>
+    <button class="btn primary" id="match" ${ready && !S.busy ? '' : 'disabled'}>Сопоставить →</button></div></div>`;
+}
+function fileCard(f, i){
+  const sh = f.sheets[f.sheet];
+  const hdr = sh.rows[f.header_row - 1] || [];
+  const body = sh.rows.map((r, ri) => {
+    const cls = ri + 1 === f.header_row ? 'hdr' : ri + 1 < f.header_row ? 'above' : '';
+    return `<tr class="${cls}"><td class="n">${ri + 1}</td>${r.map((v, ci) => `<td data-file="${i}" data-col="${ci + 1}" class="${ci + 1 === f.col ? 'sel' : ''}" title="${esc(v)}">${esc(v)}</td>`).join('')}</tr>`;
+  }).join('');
+  return `<div class="card"><div class="row">
+    <b class="grow">${esc(f.name)}</b>
+    <label class="f">${/\.docx$/i.test(f.name) ? 'Таблица' : 'Лист'}<select data-file="${i}" data-set="sheet">${f.sheets.map((s, si) => `<option value="${si}" ${si===f.sheet?'selected':''}>${esc(s.name)}</option>`).join('')}</select></label>
+    <label class="f">Строка заголовков<input type="number" min="1" max="14" style="width:90px" data-file="${i}" data-set="header_row" value="${f.header_row}"></label>
+    <label class="f">Столбец с названием<select data-file="${i}" data-set="col"><option value="0">— выберите —</option>${hdr.map((h, ci) => `<option value="${ci + 1}" ${ci + 1===f.col?'selected':''}>${esc(h || 'Столбец ' + (ci + 1))}</option>`).join('')}</select></label>
+    <button class="btn small ghost" data-remove="${i}">Убрать</button></div>
+    ${looksLikePairs(hdr) ? `<div class="warnmsg row" style="margin:10px 0"><span class="grow">Похоже, это <b>таблица соответствий</b> (есть столбцы ID и наименования). Проверять её построчно не нужно: её загружают в «Справочник» → «Загрузить таблицу соответствий» — все пары сразу попадут в память, без проверки по одной.</span>
+      <button class="btn small" data-view="orgs">Перейти в Справочник</button></div>` : ''}
+    <div class="scroll"><table class="pv">${body}</table></div></div>`;
+}
+// таблица соответствий: столбец ID/код + аббревиатура или «как написано / вариант написания»
+function looksLikePairs(hdr){
+  const h = hdr.map(v => String(v || '').trim().toLowerCase());
+  return h.some(v => v === 'id' || v === 'код') && h.some(v => /аббрев|написан|вариант/.test(v));
+}
+function addFile(info){
+  const sheet = Math.max(0, info.sheets.findIndex(s => s.col > 0));
+  S.files.push({id:info.id, name:info.name, sheets:info.sheets, sheet, header_row:info.sheets[sheet].header_row, col:info.sheets[sheet].col});
+}
+const uploadFile = file => api('/api/upload', null, {method:'POST', headers:{'X-Filename':encodeURIComponent(file.name)}, body:file});
+async function upload(list){
+  S.error = '';
+  for(const file of list){
+    S.busy = 'Читаю файл: ' + file.name; render();
+    try{ addFile(await uploadFile(file)); }catch(e){ S.error = file.name + ': ' + e.message; }
+  }
+  S.busy = ''; render();
+}
+async function doMatch(){
+  S.busy = 'Сопоставляю названия…'; S.error=''; render();
+  try{
+    const res = await api('/api/match', {files:S.files.map(f => ({id:f.id, sheet:f.sheets[f.sheet].name, header_row:f.header_row, col:f.col}))});
+    S.rows = res.rows; S.spellings = res.spellings;
+    S.items = res.items.map(it => {
+      const auto = it.status === 'auto';
+      const choice = auto ? (it.nid ?? 'none') : (it.status === 'likely' || it.status === 'suggest') ? it.nid : null;
+      return {...it, choice, done:auto, origin:auto ? 'auto' : null};
+    });
+    S.filter = S.items.some(it => !it.done && it.status !== 'notfound') ? 'review' : 'all';
+    S.page = 0; S.q = ''; S.busy = ''; go('review');
+  }catch(e){ S.busy=''; S.error = e.message; render(); }
+}
+
+/* ---------- шаг 2: проверка ---------- */
+const FILTERS = {
+  review: it => !it.done && it.status !== 'notfound',
+  notfound: it => !it.done && it.status === 'notfound',
+  user: it => it.done && it.origin === 'user',
+  auto: it => it.done && it.origin === 'auto',
+  all: () => true};
+function viewReview(){
+  if(!S.items.length){ $('#main').innerHTML = `<h1>Проверка</h1><div class="card empty">Сначала добавьте файлы на шаге 1 и нажмите «Сопоставить».</div>`; return; }
+  const n = k => S.items.filter(FILTERS[k]).length;
+  const rowsOf = f => S.items.filter(f).reduce((a, it) => a + it.count, 0);
+  const rAuto = rowsOf(FILTERS.auto), rUser = rowsOf(FILTERS.user), rRev = rowsOf(FILTERS.review), rNo = rowsOf(FILTERS.notfound);
+  const pct = v => S.rows ? (v / S.rows * 100).toFixed(1).replace('.0','') + '%' : '0%';
+  const likely = S.items.filter(it => !it.done && it.status === 'likely').length;
+  const q = S.q.trim().toLowerCase();
+  const list = S.items.filter(FILTERS[S.filter]).filter(it => !q || it.raw.toLowerCase().includes(q));
+  const pages = Math.max(1, Math.ceil(list.length / PAGE));
+  S.page = Math.min(S.page, pages - 1);
+  const page = list.slice(S.page * PAGE, S.page * PAGE + PAGE);
+  $('#main').innerHTML = `<h1>Проверка</h1>
+  <p class="lead">Строк в файлах: ${S.rows}. Разных написаний: ${S.spellings}, из них разных названий: ${S.items.length}. Одно название проверяется один раз, сколько бы строк с ним ни было.</p>
+  ${alertHtml()}
+  <div class="stats">
+    <div class="stat ok"><div class="v">${pct(rAuto)}</div><div class="l">строк найдено автоматически (${n('auto')} назв.)</div></div>
+    <div class="stat user"><div class="v">${n('user')}</div><div class="l">названий решено вами</div></div>
+    <div class="stat warn"><div class="v">${n('review')}</div><div class="l">названий нужно проверить</div></div>
+    <div class="stat bad"><div class="v">${n('notfound')}</div><div class="l">названий не найдено</div></div>
+  </div>
+  <div class="progress" title="Доля строк">
+    <i style="width:${rAuto / S.rows * 100}%;background:var(--ok)"></i><i style="width:${rUser / S.rows * 100}%;background:#1e88e5"></i>
+    <i style="width:${rRev / S.rows * 100}%;background:#ec8a35"></i><i style="width:${rNo / S.rows * 100}%;background:#e53935"></i></div>
+  <div class="row" style="margin-bottom:12px">
+    <div class="tabs grow">${[['review','Проверить'],['notfound','Не найдено'],['user','Решено мной'],['auto','Найдено автоматически'],['all','Все']]
+      .map(([k, t]) => `<button class="tab ${S.filter===k?'on':''}" data-filter="${k}">${t}<span>${n(k)}</span></button>`).join('')}</div>
+    <input type="search" id="q" placeholder="Поиск по названию" value="${esc(S.q)}" style="width:220px">
+  </div>
+  ${likely ? `<div class="note row"><span class="grow">У ${likely} названий программа почти уверена в ответе (опечатка или название подразделения без организации). Просмотрите и подтвердите разом.</span><button class="btn primary small" id="bulk">Подтвердить все ${likely}</button></div>` : ''}
+  <div class="card" style="padding:0;overflow:hidden">
+  ${page.length ? `<table class="rv"><colgroup><col style="width:30%"><col style="width:38%"><col style="width:14%"><col style="width:18%"></colgroup>
+   <tr><th>Название в файле</th><th>Эталонная организация</th><th>Как найдено</th><th></th></tr>
+   ${page.map(rowHtml).join('')}</table>` : '<div class="empty">Здесь пусто.</div>'}
+  ${pages > 1 ? `<div class="pager"><button class="btn small" data-page="-1" ${S.page ? '' : 'disabled'}>←</button> стр. ${S.page + 1} из ${pages} <button class="btn small" data-page="1" ${S.page < pages - 1 ? '' : 'disabled'}>→</button></div>` : ''}
+  </div>`;
+  const left = n('review') + n('notfound');
+  $('#foot').innerHTML = `<div class="foot"><div class="in">
+    <span class="grow">${left ? `Не решено названий: ${left}. ${S.mode === 'fix' ? 'В файле они останутся как были.' : 'Они останутся в файле без ID.'}` : 'Все названия решены.'}</span>
+    <span class="modes"><b>Сохранить как:</b>
+      <label title="Названия в файле заменяются на эталонные. Файл чистый: без подсветки, примечаний и новых столбцов"><input type="radio" name="mode" value="fix" ${S.mode === 'fix' ? 'checked' : ''}> исправленный список (для Заказчика)</label>
+      <label title="Справа добавляются столбцы: ID, эталонное наименование, аббревиатура, уровни, статус"><input type="radio" name="mode" value="columns" ${S.mode === 'columns' ? 'checked' : ''}> со столбцами ID и уровней (для анализа)</label></span>
+    <label><input type="checkbox" id="remember" checked> Запомнить решения</label>
+    <button class="btn primary" id="export" ${S.busy ? 'disabled' : ''}>Сохранить результат →</button></div></div>`;
+}
+function rowHtml(it){
+  const i = S.items.indexOf(it);
+  let badge;
+  if(it.done && it.origin === 'user') badge = it.choice === 'none' ? '<span class="badge b-none">нет в справочнике</span>' : '<span class="badge b-user">подтверждено вами</span>';
+  else badge = `<span class="badge b-${it.status}">${METHOD[it.method] || it.method}${it.method === 'fuzzy' ? ' · ' + Math.round(it.score * 100) + '%' : ''}</span>`;
+  const pick = it.choice == null
+    ? `<button class="pick blank" data-pick="${i}">${it.status === 'ambiguous' ? 'Выбрать из ' + it.candidates.length + ' вариантов…' : 'Найти в справочнике…'}</button>`
+    : `<button class="pick" data-pick="${i}" title="Изменить">${orgHtml(it.choice)}</button>`;
+  const acts = it.done
+    ? `<button class="btn small ghost" data-undo="${i}">Изменить</button>`
+    : `${it.choice != null ? `<button class="btn small ok" data-ok="${i}">✓ Верно</button>` : ''}<button class="btn small ghost" data-none="${i}" title="Такой организации нет в справочнике">Нет в справочнике</button>`;
+  return `<tr class="${it.done ? 'done' : ''}"><td><span class="raw">${esc(it.raw)}</span><div class="cnt" title="${esc(it.raws.join(' ; '))}">строк: ${it.count}${it.raws.length > 1 ? ' · написаний: ' + it.raws.length : ''}</div></td>
+    <td>${pick}</td><td>${badge}</td><td><div class="acts">${acts}</div></td></tr>`;
+}
+function decide(i, choice){
+  const it = S.items[i];
+  it.choice = choice; it.done = true; it.origin = 'user';
+  render();
+}
+
+/* ---------- окно выбора организации ---------- */
+function pickItem(i){
+  const it = S.items[i];
+  const pc = it.method === 'fuzzy' || it.status === 'notfound';
+  openPicker({sub:`Название в файле · строк: ${it.count}`, title:it.raw, addName:it.raw, ctx:MAIN,
+    cands:it.candidates.map(c => ({nid:c.nid, pc:pc ? Math.round(c.score * 100) + '%' : ''})),
+    suggested:it.choice && it.choice !== 'none' ? it.choice : (it.candidates[0] || {}).nid,
+    onChoose:v => decide(i, v)});
+}
+/* Предложения без повторов: если в списке есть и организация, и её филиал, оставляем цепочку филиала —
+   организацию можно выбрать в ней же, нажав на нужное звено. */
+function dedupeChains(cands, ctx){
+  const keep = cands.filter(c => ctx.byNid[c.nid]);
+  return keep.filter(c => { const e = ctx.byNid[c.nid];
+    return !keep.some(o => { const x = ctx.byNid[o.nid];
+      return o.nid !== c.nid && e.kind === 'structure' && x.kind === 'structure' && x.path.length > e.path.length
+        && pkey(x.path.slice(0, e.path.length), x.plv.slice(0, e.path.length)) === pkey(e.path, e.plv); }); });
+}
+function openPicker(p){   // p: {sub, title, ctx, cands:[{nid, pc}], suggested, addName, onChoose, noAdd, noneLabel}
+  PICK = p;
+  const cands = dedupeChains(p.cands, p.ctx);
+  $('#modal').innerHTML = `<div class="modal" id="mwrap"><div class="dlg">
+    <div class="hd"><small>${esc(p.sub)}</small><div style="font-size:17px;font-weight:700">${esc(p.title)}</div>
+      <small>Нажмите на звено цепочки, чтобы выбрать этот уровень. Пунктиром выделено то, что предлагает программа.</small></div>
+    <div class="bd">
+      ${cands.length ? `<div class="sec">Похожие</div>${cands.map(c => candHtml(c.nid, p.ctx, p.suggested, c.pc)).join('')}` : '<div class="hint">Похожих не нашлось — найдите организацию поиском.</div>'}
+      <div class="sec">Поиск по всему справочнику</div>
+      <input type="search" id="pq" placeholder="Название, аббревиатура или ID" style="width:100%;margin-bottom:8px">
+      <div id="pres"></div>
+    </div>
+    <div class="ft"><div class="row">${p.noNone ? '' : `<button class="btn" data-choose="none">${esc(p.noneLabel || 'Нет в справочнике')}</button>`}
+      ${p.noAdd ? '' : '<button class="btn" id="addOrg" title="Организации нет в структуре компании — добавить как стороннюю">+ Добавить стороннюю</button>'}</div>
+      <button class="btn ghost" id="mclose">Отмена</button></div>
+  </div></div>`;
+  $('#pq').focus();
+}
+const candHtml = (nid, ctx, suggested, pc) => `<div class="cand">${chainHtml(nid, ctx, suggested || nid)}${pc ? `<span class="pc">${pc}</span>` : ''}</div>`;
+function pickerSearch(){
+  const q = $('#pq').value.trim().toLowerCase();
+  if(!q){ $('#pres').innerHTML = ''; return; }
+  const words = q.split(/\s+/), ctx = PICK.ctx;
+  const found = ctx.list.filter(o => { const t = (o.name + ' ' + (o.abbr || '') + ' ' + (o.code ?? '') + ' ' + (o.path || []).join(' ')).toLowerCase(); return words.every(w => t.includes(w)); });
+  const shown = dedupeChains(found.map(o => ({nid:o.nid})), ctx).slice(0, 30);
+  $('#pres').innerHTML = shown.length ? shown.map(c => candHtml(c.nid, ctx, null, '')).join('') + (found.length > 30 ? '<div class="hint">Показаны первые 30 — уточните поиск.</div>' : '') : '<div class="empty">Ничего не найдено</div>';
+}
+function closeModal(){ $('#modal').innerHTML = ''; PICK = null; FORM = null; }
+
+/* ---------- форма организации ---------- */
+function openOrgForm(f){   // f: {org — изменить; name — подсказка для новой сторонней; onSaved(nid)}
+  FORM = f;
+  const o = f.org || {name:f.name || '', abbr:'', kind:'external'};
+  const isStruct = o.kind === 'structure';
+  $('#modal').innerHTML = `<div class="modal" id="mwrap"><div class="dlg">
+    <div class="hd"><div style="font-size:17px;font-weight:700">${f.org ? (o.code != null ? 'ID ' + esc(o.code) : 'Без ID') + ' · ' + esc(lvlName(o)) : 'Новая сторонняя организация'}</div>
+      <small>${f.org ? 'ID не меняется: по нему связаны память и дашборд.' : 'ID и аббревиатура будут предложены автоматически — аббревиатуру можно поправить.'}</small></div>
+    <div class="bd"><div id="fErr"></div>
+      ${isStruct ? `<div class="fld">Наименование (из файла структуры)${chainHtml(o.nid, MAIN, null, false)}</div>`
+        : `<label class="fld">Наименование<input type="text" id="fName" value="${esc(o.name)}"></label>`}
+      <label class="fld">Аббревиатура${o.abbr_auto ? ' — предложена программой, проверьте' : ''}<input type="text" id="fAbbr" value="${esc(o.abbr || '')}" placeholder="${f.org ? '' : 'оставьте пустым — программа предложит'}"></label>
+    </div>
+    <div class="ft"><div>${f.org && (!isStruct || o.active === false) ? '<button class="btn ghost" id="fDel" style="color:var(--bad)">Удалить</button>' : ''}</div>
+      <div class="row">${f.org && o.code != null && isAdmin() ? '<button class="btn ghost" id="fRelink" title="Перевести этот ID на другой узел структуры">Перепривязать к узлу…</button>' : ''}<button class="btn ghost" id="mclose">Отмена</button><button class="btn primary" id="fSave">Сохранить</button></div></div>
+  </div></div>`;
+  ($('#fName') || $('#fAbbr')).focus();
+}
+async function saveOrg(){
+  try{
+    const r = await api('/api/org/save', {nid:FORM.org ? FORM.org.nid : null, name:$('#fName') ? $('#fName').value : '', abbr:$('#fAbbr').value});
+    await loadBase();
+    const f = FORM; closeModal();
+    if(f.onSaved) f.onSaved(r.nid); else { S.notice = 'Сохранено: ID ' + r.code; render(); }
+  }catch(e){ $('#fErr').innerHTML = `<div class="err">${esc(e.message)}</div>`; }
+}
+async function deleteOrg(){
+  const o = FORM.org;
+  if(!confirm(`Удалить «${o.name}» (ID ${o.code})?\nЗапомненные варианты написания этой организации тоже удалятся. Перед удалением делается резервная копия данных.`)) return;
+  try{
+    const r = await api('/api/org/delete', {nid:o.nid});
+    await loadBase(); closeModal();
+    S.notice = `Организация удалена. Удалено вариантов из памяти: ${r.removed_variants}.`; render();
+  }catch(e){ $('#fErr').innerHTML = `<div class="err">${esc(e.message)}</div>`; }
+}
+
+/* ---------- сохранение результата ---------- */
+async function doExport(){
+  const remember = $('#remember').checked;
+  S.busy = 'Сохраняю файлы…'; S.error=''; render();
+  const decisions = S.items.map(it => {
+    if(!it.done) return {raw:it.raw, raws:it.raws, kind:'skip', nid:null};
+    if(it.choice === 'none') return {raw:it.raw, raws:it.raws, kind:it.origin === 'auto' ? 'auto' : 'none', nid:null};
+    return {raw:it.raw, raws:it.raws, kind:it.origin === 'auto' ? 'auto' : 'manual', nid:it.choice};
+  });
+  try{
+    S.result = await api('/api/export', {decisions, remember, mode:S.mode});
+    await loadBase(); S.busy = ''; go('result');
+  }catch(e){ S.busy=''; S.error = e.message; render(); }
+}
+
+/* ---------- шаг 3: результат ---------- */
+function viewResult(){
+  const r = S.result;
+  if(!r){ $('#main').innerHTML = `<h1>Результат</h1><div class="card empty">Результата пока нет. Пройдите шаги 1 и 2.</div>`; return; }
+  if(r.mode === 'fix') return viewResultFix(r);
+  $('#main').innerHTML = `<h1>Готово</h1>
+  <p class="lead">Копии файлов с новыми столбцами готовы. Исходные файлы не изменены. Нажмите «Скачать» — файл попадёт в папку «Загрузки» на вашем компьютере.</p>${alertHtml()}
+  <div class="card"><table class="tree"><tr><td><b>Файл</b></td><td><b>Строк с названием</b></td><td><b>Сопоставлено</b></td><td></td></tr>
+  ${r.files.map(f => `<tr><td>${esc(f.name)}</td><td>${f.rows}</td><td>${f.matched} (${f.rows ? Math.round(f.matched / f.rows * 100) : 0}%)</td>
+    <td class="r"><button class="btn small" data-cmp="${esc(f.name)}">Сравнить</button> <a class="btn small primary" href="/api/download?name=${encodeURIComponent(f.name)}" download="${esc(f.name)}">Скачать</a></td></tr>`).join('')}</table>
+  <p style="color:var(--mute);margin:12px 0 0">Копии также лежат в папке программы: ${esc(r.folder)}<br>В память добавлено решений: ${r.saved}. В следующий раз эти названия найдутся сами.</p>${blockedHtml(r)}</div>
+  ${r.new_ids ? `<div class="note row"><span class="grow">Аббревиатур, предложенных программой и ещё не проверенных: ${r.new_ids}.</span><button class="btn small" data-orgfilter="auto">Проверить в справочнике</button></div>` : ''}
+  <div class="row">${r.files.length > 1 ? '<a class="btn primary" href="/api/download-all" download="Результаты сопоставления.zip">Скачать все одним архивом</a>' : ''}
+    <button class="btn" id="openFolder">Открыть папку с результатами</button><button class="btn" id="again">Обработать другие файлы</button></div>`;
+}
+
+function blockedHtml(r){
+  const b = r.memory_blocked || [];
+  if(!b.length) return '';
+  return `<div class="warnmsg" style="margin:12px 0 0">Для ${b.length} ${b.length === 1 ? 'названия' : 'названий'} вы выбрали не ту организацию, что записана в памяти. В файле — ваш выбор, а память не изменена: исправить её может администратор. Если память ошибается — сообщите ему.
+    <details style="margin-top:6px"><summary>Какие названия</summary>${b.slice(0, 100).map(esc).join('<br>')}</details></div>`;
+}
+function viewResultFix(r){
+  const multi = r.files.length > 1;
+  const fileCol = x => multi ? `<td class="chain-text">${esc(x.file)}</td>` : '';
+  $('#main').innerHTML = `<h1>Готово</h1>
+  <p class="lead">Исправленные списки готовы. В скачанном файле только эталонные названия — без подсветки и прежних написаний. Подсветка в списке «Что исправлено» — только для проверки на экране. Исходные файлы не изменены.</p>${alertHtml()}
+  <div class="card"><table class="tree"><tr><td><b>Файл</b></td><td><b>Строк с названием</b></td><td><b>Исправлено</b></td><td><b>Уже было верно</b></td><td><b>Оставлено как есть</b></td><td></td></tr>
+  ${r.files.map(f => `<tr><td>${esc(f.name)}</td><td>${f.rows}</td><td>${f.fixed}</td><td>${f.same}</td><td>${f.rows - f.fixed - f.same}</td>
+    <td class="r"><button class="btn small" data-cmp="${esc(f.name)}">Сравнить</button> <a class="btn small primary" href="/api/download?name=${encodeURIComponent(f.name)}" download="${esc(f.name)}">Скачать</a></td></tr>`).join('')}</table>
+  <p style="color:var(--mute);margin:12px 0 0">Копии также лежат в папке программы: ${esc(r.folder)}<br>В память добавлено решений: ${r.saved}. В следующий раз эти названия найдутся сами.</p>${blockedHtml(r)}</div>
+  <div class="row" style="margin-bottom:16px">${multi ? '<a class="btn primary" href="/api/download-all" download="Результаты сопоставления.zip">Скачать все одним архивом</a>' : ''}
+    <button class="btn" id="openFolder">Открыть папку с результатами</button><button class="btn" id="again">Обработать другие файлы</button></div>
+  <details class="card fl"><summary>Что исправлено (${r.changes.length}) <small>было → стало</small></summary>
+  ${r.changes.length ? `<table class="tree"><tr>${multi ? '<td><b>Файл</b></td>' : ''}<td><b>Было</b></td><td><b>Стало</b></td><td class="r"><b>Строк</b></td></tr>
+    ${r.changes.map(c => `<tr class="chg">${fileCol(c)}<td>${esc(c.old)}</td><td class="new">${esc(c.new)}</td><td class="r">${c.count}</td></tr>`).join('')}</table>` : '<div class="empty">Исправлять не пришлось.</div>'}</details>
+  ${r.kept.length ? `<details class="card fl"><summary>Оставлено без изменений (${r.kept.length}) <small>не сопоставлены — в файле остались как были</small></summary>
+    <p class="hint">Эти названия не сопоставлены: «нет в справочнике» или не решены на шаге «Проверка».</p>
+    <table class="tree"><tr>${multi ? '<td><b>Файл</b></td>' : ''}<td><b>Название в файле</b></td><td class="r"><b>Строк</b></td></tr>
+    ${r.kept.map(c => `<tr>${fileCol(c)}<td>${esc(c.raw)}</td><td class="r">${c.count}</td></tr>`).join('')}</table></details>` : ''}`;
+}
+
+/* ---------- сравнение «было / стало» ---------- */
+// Слева исходный файл, справа скачиваемая копия, строка в строку. Прокрутка общая.
+let CMP = null;
+const CMP_PAGE = 200;
+async function openCompare(name){
+  S.busy = 'Готовлю сравнение…'; render();
+  try{
+    const d = await api('/api/compare', {name});
+    CMP = {d, only:true, all:false, page:0, cur:-1};
+    S.busy = ''; render(); renderCompare();
+  }catch(e){ S.busy = ''; S.error = e.message; render(); }
+}
+function closeCompare(){ CMP = null; $('#modal').innerHTML = ''; }
+// «нужная» строка: в режиме «исправить» — что-то изменилось, в режиме «столбцы» — найден ID
+function cmpHit(r){ return CMP.d.mode === 'fix' ? r[3].length > 0 : (r[2][CMP.d.header_l.length] || '') !== ''; }
+function cmpRows(){ return CMP.only ? CMP.d.rows.filter(cmpHit) : CMP.d.rows; }
+function cmpCols(){
+  // по умолчанию: столбец с организацией, соседние для ориентира и новые столбцы ID (режим «для анализа»)
+  const d = CMP.d, wl = d.header_l.length, wr = d.header_r.length, c = d.col;
+  const all = n => [...Array(n).keys()];
+  if(CMP.all) return {l:all(wl), r:all(wr)};
+  const base = [c - 1, c, c + 1].filter(j => j >= 0 && j < wl);
+  const extra = [];
+  for(let j = wl; j < wr; j++) if(j < wl + 2 || j === wr - 1) extra.push(j);
+  return {l:base, r:d.mode === 'fix' ? base : [c].concat(extra)};
+}
+function cmpTable(side, rows, cols, offset){
+  const d = CMP.d, head = side === 'l' ? d.header_l : d.header_r, c = d.col;
+  const wl = d.header_l.length, last = d.header_r.length - 1;
+  const W = j => (j === c ? 2.2 : j === wl && d.mode !== 'fix' ? 0.6 : j === wl + 1 && d.mode !== 'fix' ? 1.7 : j === last && j >= wl ? 1.2 : 1) * (CMP.all ? 150 : 1);
+  const sum = cols.reduce((a, j) => a + W(j), 0);
+  const cw = j => CMP.all ? W(j) + 'px' : (W(j) / sum * 100).toFixed(2) + '%';
+  const width = CMP.all ? (56 + sum) + 'px' : '100%';
+  const stick = j => CMP.all && j === c ? ' stick" style="left:56px' : '';
+  const colg = '<colgroup><col style="width:56px">' + cols.map(j => `<col style="width:${cw(j)}">`).join('') + '</colgroup>';
+  const th = `<tr><th class="n stick" style="left:0">Стр.</th>` + cols.map(j => `<th class="${stick(j)}" title="${esc(head[j] || '')}">${esc(head[j] || ('Столбец ' + (j + 1)))}</th>`).join('') + '</tr>';
+  const cur = CMP.cur >= 0 ? cmpChanges()[CMP.cur] : -1;
+  const body = rows.map((r, i) => {
+    const vals = side === 'l' ? r[1] : r[2], ch = new Set(r[3]);
+    return `<tr data-i="${offset + i}" class="${offset + i === cur ? 'cur' : ''}"><td class="n stick" style="left:0">${r[0]}</td>` + cols.map(j => {
+      const v = vals[j] || '';
+      return `<td class="${j === c ? 'oc ' : ''}${ch.has(j) && (side === 'r' || j < d.header_l.length) ? 'ch' : ''}${stick(j)}" title="${esc(v)}">${esc(v)}</td>`;
+    }).join('') + '</tr>';
+  }).join('');
+  return `<table class="cmp" style="width:${width}">${colg}${th}${body}</table>`;
+}
+function cmpChanges(){ const list = cmpRows(); const out = []; list.forEach((r, i) => { if(cmpHit(r)) out.push(i); }); return out; }
+function renderCompare(){
+  if(!CMP) return;
+  const d = CMP.d, list = cmpRows(), pages = Math.max(1, Math.ceil(list.length / CMP_PAGE));
+  CMP.page = Math.min(CMP.page, pages - 1);
+  const from = CMP.page * CMP_PAGE, rows = list.slice(from, from + CMP_PAGE), cols = cmpCols();
+  const nChanged = d.rows.filter(cmpHit).length, chg = cmpChanges();
+  const onlyLabel = d.mode === 'fix' ? 'Только изменённые' : 'Только сопоставленные';
+  $('#modal').innerHTML = `<div class="cmpwrap">
+  <div class="cmptop">
+    <div class="ttl">Сравнение: ${esc(d.src_name)}<small>Слева — исходный файл, справа — ${esc(d.name)} (то, что будет скачано). ${d.mode === 'fix' ? 'Изменённые ячейки выделены жёлтым.' : 'Новые столбцы выделены жёлтым.'}</small></div>
+    <span class="sw"><button data-cmponly="1" class="${CMP.only ? 'on' : ''}">${onlyLabel} · ${nChanged}</button><button data-cmponly="0" class="${CMP.only ? '' : 'on'}">Все строки · ${d.rows.length}</button></span>
+    <span class="sw"><button data-cmpcols="0" class="${CMP.all ? '' : 'on'}">Основные столбцы</button><button data-cmpcols="1" class="${CMP.all ? 'on' : ''}">Все столбцы</button></span>
+    <button class="btn small" id="cmpPrev" ${chg.length ? '' : 'disabled'}>← Пред.</button>
+    <button class="btn small" id="cmpNext" ${chg.length ? '' : 'disabled'}>След. →</button>
+  </div>
+  <div class="cmpbody">
+    <div class="cmpside"><h3>Было — исходный файл</h3><div class="cmppane" id="cmpL">${cmpTable('l', rows, cols.l, from)}</div></div>
+    <div class="cmpside"><h3>Стало — что будет скачано</h3><div class="cmppane" id="cmpR">${cmpTable('r', rows, cols.r, from)}</div></div>
+  </div>
+  <div class="cmpfoot">
+    <span class="grow" style="color:var(--mute)">${list.length ? `Строки ${from + 1}–${from + rows.length} из ${list.length}` : (CMP.only ? 'Изменений нет: файл совпадает с исходным.' : 'Нет строк')}${CMP.cur >= 0 ? ` · ${d.mode === 'fix' ? 'изменение' : 'найдено'} ${CMP.cur + 1} из ${chg.length}` : ''}</span>
+    ${pages > 1 ? `<button class="btn small" data-cmppage="-1" ${CMP.page ? '' : 'disabled'}>←</button> стр. ${CMP.page + 1} из ${pages} <button class="btn small" data-cmppage="1" ${CMP.page < pages - 1 ? '' : 'disabled'}>→</button>` : ''}
+    <button class="btn" id="cmpClose">Закрыть</button>
+    <a class="btn primary" href="/api/download?name=${encodeURIComponent(d.name)}" download="${esc(d.name)}">Скачать</a>
+  </div></div>`;
+  // общая прокрутка: двигаешь одну сторону — вторая повторяет
+  const L = $('#cmpL'), R = $('#cmpR');
+  let lock = false;
+  const sync = (a, b) => a.addEventListener('scroll', () => { if(lock) return; lock = true; b.scrollTop = a.scrollTop; b.scrollLeft = a.scrollLeft; requestAnimationFrame(() => lock = false); });
+  sync(L, R); sync(R, L);
+}
+function cmpGo(step){
+  const chg = cmpChanges(); if(!chg.length) return;
+  CMP.cur = CMP.cur < 0 ? (step > 0 ? 0 : chg.length - 1) : Math.max(0, Math.min(chg.length - 1, CMP.cur + step));
+  const pos = chg[CMP.cur];
+  CMP.page = Math.floor(pos / CMP_PAGE);
+  renderCompare();
+  const tr = document.querySelector(`#cmpL tr[data-i="${pos}"]`);
+  if(tr){ const top = Math.max(0, tr.offsetTop - 90); $('#cmpL').scrollTop = top; $('#cmpR').scrollTop = top; }
+}
+
+/* ---------- настройки ---------- */
+async function viewSettings(){
+  if(!S.settings){ $('#main').innerHTML = `<h1>Настройки</h1><p class="lead">Загрузка…</p>`;
+    try{ S.settings = await api('/api/settings'); }catch(e){ S.error = e.message; S.settings = {}; }
+    await loadPublished();
+    if(S.view !== 'settings') return; }
+  const st = S.settings;
+  $('#main').innerHTML = `<h1>Настройки</h1>
+  <p class="lead">Вы вошли как <b>${esc(st.user)}</b>${st.is_admin ? ' — администратор справочника' : ''}.</p>${alertHtml()}
+  <div class="card"><h2>Где хранятся данные</h2>
+    <p class="hint">Справочник (структура и ID), память и словари. Если указать общую сетевую папку, у всех сотрудников будут одни и те же данные. Программа и результаты остаются на вашем компьютере.</p>
+    <p>Сейчас: <b>${st.shared ? 'общая папка' : 'на этом компьютере'}</b> — ${esc(st.data_dir)}${st.available === false ? ' <span class="badge b-none">недоступна</span>' : ''}</p>
+    <div class="row"><input type="text" id="dataDir" placeholder="\\\\server\\Общая\\Эталон-данные" style="flex:1;min-width:320px" value="${esc(st.shared ? st.data_dir : '')}">
+      <button class="btn primary" id="connect">Подключить</button>
+      ${st.shared ? '<button class="btn" id="disconnect" title="Вернуться к данным в папке программы">Работать с данными на этом ПК</button>' : ''}</div>
+    <div id="connectAsk"></div></div>
+  ${st.shared ? `<div class="card"><h2>Администраторы</h2>
+    <p class="hint">Только они загружают структуру и таблицу соответствий, сверяют структуру, меняют словари и записи справочника. Остальные обрабатывают списки, пополняют память и добавляют сторонние организации. Имя — это имя пользователя Windows (как вверху справа). Лучше, чтобы администраторов было хотя бы двое.</p>
+    <ul class="admin-list">${(st.admins || []).map(a => `<li>${esc(a)}${st.is_admin && a.toLowerCase() !== st.user.toLowerCase() ? ` <button class="btn small ghost" data-deladmin="${esc(a)}" style="color:var(--bad)">Убрать</button>` : ''}</li>`).join('')}</ul>
+    ${st.is_admin ? `<div class="row"><input type="text" id="newAdmin" placeholder="имя пользователя Windows" style="width:260px"><button class="btn" id="addAdmin">Добавить администратора</button></div>` : ''}</div>` : ''}
+  ${updateHtml(st)}
+  ${st.is_admin && st.available !== false ? backupsHtml() : ''}
+  ${st.is_admin ? archiveHtml() : ''}`;
+}
+
+/* ---------- обновление программы ---------- */
+const fmtD = d => d ? String(d).split('-').reverse().join('.') : '';
+function updateHtml(st){
+  const a = S.state.app || {}, u = S.state.update, p = S.published;
+  return `<div class="card"><h2>Программа</h2>
+    <p>Версия <b>${esc(a.version)}</b> от ${fmtD(a.date)}.${u ? ` В общей папке есть новая — <b>версия ${esc(u.version)}</b> от ${fmtD(u.date)}.` : ''}</p>
+    ${u ? '<div class="row"><button class="btn primary" id="updGo">Установить обновление</button></div>' : ''}
+    ${st.shared && st.is_admin ? `<p class="hint" style="margin-top:12px">Опубликовать — положить эту версию программы в общую папку данных (подпапка «Обновление»). У коллег при запуске появится полоса «Есть обновление» с кнопкой «Установить». Их данные и настройки не меняются.${p ? ` Сейчас опубликована версия ${esc(p.version)} (${esc(p.published || '')}, ${esc(p.user || '')}).` : ' Обновлений пока не публиковали.'}</p>
+      <div class="row"><button class="btn" id="updPublish">Опубликовать обновление</button></div>` : ''}
+    ${!st.shared ? '<p class="hint" style="margin-top:12px">Данные на этом ПК — обновление в один клик работает только с общей папкой. Без неё обновляйте вручную: закройте программу и замените папку app.</p>' : ''}</div>`;
+}
+async function loadPublished(){
+  try{ S.published = (await api('/api/update/status')).published; }catch(e){ S.published = null; }
+}
+async function publishUpdate(){
+  const a = S.state.app;
+  if(!confirm(`Опубликовать версию ${a.version} от ${fmtD(a.date)} для всех, кто работает с общей папкой?\n\nУ коллег появится предложение установить её.`)) return;
+  try{ const r = await api('/api/update/publish', {}); await loadPublished(); S.error = '';
+    S.notice = `Версия ${r.version} опубликована. Коллеги увидят предложение обновиться при следующем запуске или переходе в окно программы.`; render(); }
+  catch(e){ S.error = e.message; render(); }
+}
+async function installUpdate(){
+  const u = S.state.update;
+  if(!confirm(`Установить версию ${u.version} от ${fmtD(u.date)}?\n\nПрограмма перезапустится (несколько секунд). Незавершённая проверка списка сбросится — сохранённое останется. Справочник, память и настройки не изменятся.`)) return;
+  S.busy = 'Устанавливаю обновление…'; render();
+  try{ await api('/api/update/install', {}); }
+  catch(e){ S.busy = ''; S.error = e.message; return render(); }
+  S.busy = 'Обновление установлено, перезапускаю программу…'; render();
+  for(let i = 0; i < 120; i++){
+    await new Promise(r => setTimeout(r, 500));
+    try{ const st = await (await fetch('/api/state')).json(); if(st.app && st.app.version == u.version) return location.reload(); }catch(e){}
+  }
+  S.busy = ''; S.error = 'Обновление установлено, но программа не перезапустилась сама. Закройте чёрное окно программы и запустите Start.cmd.'; render();
+}
+function backupsHtml(){
+  const list = S.backups;
+  const reason = b => b.kind === 'daily' ? 'ежедневная (как было до первого изменения за день)' : (b.reason || 'перед изменением');
+  return `<div class="card"><h2>Резервные копии</h2>
+    <p class="hint">Программа сохраняет копию перед каждым крупным изменением (хранятся последние 40) и раз в день — до первого изменения за день (хранятся 60 дней). Восстановление возвращает справочник, память и словари на момент копии; список администраторов не меняется. Текущее состояние перед восстановлением тоже сохраняется — восстановление можно отменить.</p>
+    ${list ? (list.length ? `<table class="tree"><tr><td><b>Когда</b></td><td><b>Что это</b></td><td><b>Кто</b></td><td class="r"><b>Организаций</b></td><td class="r"><b>Записей памяти</b></td><td></td></tr>
+      ${list.map((b, i) => `<tr><td style="white-space:nowrap">${esc(b.time)}</td><td>${esc(reason(b))}</td><td>${esc(b.user)}</td><td class="r">${b.orgs ?? '—'}</td><td class="r">${b.variants ?? '—'}</td>
+        <td class="r"><button class="btn small" data-restore="${i}">Восстановить</button></td></tr>`).join('')}</table>`
+      : '<div class="empty">Резервных копий пока нет.</div>')
+      : '<button class="btn" id="showBackups">Показать резервные копии</button>'}</div>`;
+}
+async function loadBackups(){
+  try{ S.backups = await api('/api/backups', {}); S.error = ''; }catch(e){ S.error = e.message; }
+  render();
+}
+async function restoreBackup(i){
+  const b = S.backups[i];
+  if(!confirm(`Вернуть данные на ${b.time}?\nОрганизаций в копии: ${b.orgs ?? '?'}, записей памяти: ${b.variants ?? '?'}.\n\nЭто изменит данные у всех, кто с ними работает. Текущее состояние сначала сохранится в резервную копию.`)) return;
+  try{
+    await api('/api/backup/restore', {id:b.id}); await loadBase(); S.backups = null; S.error = '';
+    S.notice = `Данные восстановлены на ${b.time}. Прежнее состояние сохранено в резервную копию «перед восстановлением».`; render();
+  }catch(e){ S.error = e.message; render(); }
+}
+async function connectData(copy){
+  const path = $('#dataDir').value.trim();
+  if(!path){ S.error = 'Укажите путь к папке'; return render(); }
+  try{
+    const r = await api('/api/settings/connect', {path, copy});
+    if(r.empty){
+      $('#connectAsk').innerHTML = `<div class="warnmsg row" style="margin-top:12px"><span class="grow">В этой папке ещё нет данных программы. Перенести туда текущие данные (справочник, память, словари)? Вы станете администратором.</span><button class="btn primary small" id="copyData">Перенести и подключить</button></div>`;
+      return;
+    }
+    S.settings = r; S.dicts = null; await loadBase(); await loadArchive(true); S.error = '';
+    S.notice = 'Подключена общая папка. Теперь все изменения сохраняются в ней.'; render();
+  }catch(e){ S.error = e.message; render(); }
+}
+async function saveAdmins(list){
+  try{ S.settings = await api('/api/admins/save', {admins:list}); await loadBase(); S.error = ''; S.notice = 'Список администраторов сохранён.'; render(); }
+  catch(e){ S.error = e.message; render(); }
+}
+
+/* ---------- справочник ---------- */
+const ORG_FILTERS = {
+  ids:['С ID', e => e.code != null],
+  structure:['Вся структура', e => e.kind === 'structure' && e.active !== false],
+  external:['Сторонние', e => e.kind === 'external'],
+  missing:['Нет в структуре', e => e.kind === 'structure' && e.active === false],
+  pending:['На сверке', e => e.kind === 'pending'],
+  auto:['Проверить аббревиатуры', e => e.abbr_auto && e.code != null]};
+const impInput = '<input type="file" id="impInput" accept=".xlsx,.xlsm" class="hide">';
+function sortTree(a, b){
+  const ka = a.kind === 'structure' ? '0' + (a.path || []).join('\u0001') : '1' + a.name, kb = b.kind === 'structure' ? '0' + (b.path || []).join('\u0001') : '1' + b.name;
+  return ka.localeCompare(kb, 'ru');
+}
+function viewOrgs(){
+  const q = S.orgQ.trim().toLowerCase();
+  const cnt = k => S.orgs.filter(ORG_FILTERS[k][1]).length;
+  const list = S.orgs.filter(ORG_FILTERS[S.orgFilter][1])
+    .filter(e => !q || (e.name + ' ' + (e.abbr || '') + ' ' + (e.code ?? '') + ' ' + (e.path || []).join(' ')).toLowerCase().includes(q))
+    .sort(sortTree);
+  const shown = list.slice(0, 300);
+  const st = S.state;
+  $('#main').innerHTML = `<h1>Справочник</h1>
+  <p class="lead">Структура компании (из файла выгрузки) и сторонние организации. ID — тот, что идёт в дашборд: он есть только у организаций, которые уже встречались в файлах.</p>
+  ${alertHtml()}
+  ${st.pending ? `<div class="warnmsg">${st.pending} организаций из таблицы соответствий ещё не сверены со структурой. Нажмите «Загрузить структуру» — программа предложит, к каким узлам их привязать.</div>` : ''}
+  ${isAdmin() ? '' : '<div class="note">Структуру и таблицу соответствий загружают администраторы (см. «Настройки»). Вы можете добавлять сторонние организации.</div>'}
+  <div class="card"><div class="row">
+    ${isAdmin() ? `<button class="btn primary" data-import="structure">Загрузить структуру…</button>
+    <button class="btn" data-import="pairs">Загрузить таблицу соответствий…</button>` : ''}
+    <span class="grow"></span>
+    <button class="btn" data-exp="dashboard" title="Вариант написания · ID · наименование · аббревиатура + уровни">Выгрузить таблицу для дашборда</button>
+    <button class="btn" data-exp="orgs">Выгрузить справочник</button>${impInput}</div></div>
+  <div class="row" style="margin-bottom:12px">
+    <div class="tabs grow">${Object.entries(ORG_FILTERS).map(([k, [t]]) => `<button class="tab ${S.orgFilter===k?'on':''}" data-orgfilter="${k}">${t}<span>${cnt(k)}</span></button>`).join('')}</div>
+    <input type="search" id="oq" placeholder="Поиск: название, аббревиатура, ID" value="${esc(S.orgQ)}" style="width:260px">
+    <button class="btn" id="newOrg">+ Сторонняя</button></div>
+  <div class="card" style="padding:0">${shown.length ? `<table class="tree"><tr><td class="code"><b>ID</b></td><td><b>Наименование</b></td><td><b>Аббревиатура</b></td><td><b>Место в структуре</b></td><td></td></tr>
+  ${shown.map(e => { const lv = e.level || 0;
+    return `<tr><td class="code">${esc(e.code ?? '—')}</td>
+    <td style="padding-left:${10 + (S.orgFilter === 'structure' && !q ? Math.max(0, lv - 1) * 20 : 0)}px">${esc(e.name)}${e.active === false ? ' <span class="badge b-none">нет в структуре</span>' : ''}</td>
+    <td>${esc(e.abbr || '')}${e.abbr_auto ? ' <span class="badge b-lvl" title="Предложена программой — проверьте">авто</span>' : ''}</td>
+    <td class="chain-text">${esc(lvlName(e))}${chainText(e) ? ' · ' + esc(chainText(e)) : ''}</td>
+    <td class="r">${isAdmin() ? `<button class="btn small ghost" data-editorg="${esc(e.nid)}">Изменить</button>` : ''}</td></tr>`; }).join('')}</table>
+  ${list.length > shown.length ? `<div class="pager">Показаны первые ${shown.length} из ${list.length}. Уточните поиск.</div>` : ''}`
+  : '<div class="empty">Здесь пусто.</div>'}</div>`;
+}
+
+/* ---------- память ---------- */
+async function viewMemory(){
+  if(!$('#mq')) $('#main').innerHTML = `<h1>Память</h1><p class="lead">Загрузка…</p>`;
+  S.memory = await api('/api/memory');
+  if(S.view === 'memory') drawMemory();
+}
+function drawMemory(){
+  const q = S.memQ.trim().toLowerCase();
+  const list = S.memory.map((v, i) => [v, i]).filter(([v]) => { if(!q) return true; const o = MAIN.byNid[v.nid]; return (v.raw + ' ' + (o ? o.name + ' ' + (o.abbr || '') + ' ' + o.code : 'нет в справочнике')).toLowerCase().includes(q); });
+  const shown = list.slice(0, 300);
+  $('#main').innerHTML = `<h1>Память</h1>
+  <p class="lead">Варианты написания и ID, к которым они привязаны. При следующей загрузке они подставляются автоматически. Записей: ${S.memory.length}.</p>
+  ${isAdmin() ? '' : '<div class="note">Исправить или удалить запись в памяти может администратор (см. «Настройки»). Если заметили ошибку — сообщите ему.</div>'}
+  ${alertHtml()}
+  <div class="row" style="margin-bottom:12px">
+    <input type="search" id="mq" placeholder="Поиск по варианту или организации" value="${esc(S.memQ)}" style="width:300px">
+    <span class="grow"></span>
+    <button class="btn" data-exp="memory">Выгрузить в Excel</button></div>
+  <div class="card" style="padding:0">${shown.length ? `<table class="tree"><tr><td><b>Вариант написания</b></td><td><b>Организация</b></td><td><b>Дата</b></td><td></td></tr>
+  ${shown.map(([v, i]) => `<tr><td>${esc(v.raw)}</td><td>${v.nid ? orgHtml(v.nid) : v.code == null ? orgHtml('none') : '<span class="org none">ID ' + esc(v.code) + ' не найден в справочнике</span>'}</td><td style="white-space:nowrap;color:var(--mute)">${esc(v.date)}</td>
+    <td class="r">${isAdmin() ? `<button class="btn small ghost" data-memedit="${i}">Изменить</button><button class="btn small ghost" data-memdel="${i}" style="color:var(--bad)">Удалить</button>` : ''}</td></tr>`).join('')}</table>
+  ${list.length > shown.length ? `<div class="pager">Показаны первые ${shown.length} из ${list.length}. Уточните поиск.</div>` : ''}`
+  : `<div class="empty">${S.memory.length ? 'Ничего не найдено.' : 'Пока пусто. Память заполняется, когда вы сохраняете результат на шаге 2.'}</div>`}</div>`;
+}
+function editMemory(i){
+  const v = S.memory[i];
+  openPicker({sub:'Запомненный вариант написания', title:v.raw, addName:v.raw, ctx:MAIN, cands:v.nid ? [{nid:v.nid, pc:'сейчас'}] : [], suggested:v.nid,
+    onChoose:async nid => { await api('/api/memory/save', {key:v.key, nid:nid === 'none' ? null : nid}); await loadBase(); S.notice = 'Привязка изменена. Уже сохранённые файлы в папке «Результаты» не меняются — обработайте их заново, если нужно.'; render(); }});
+}
+async function deleteMemory(i){
+  const v = S.memory[i];
+  if(!confirm(`Удалить из памяти вариант «${v.raw}»?\nВ следующий раз программа спросит о нём заново.`)) return;
+  await api('/api/memory/delete', {keys:[v.key]}); await loadBase(); S.notice = 'Запись удалена из памяти. Перед удалением сделана резервная копия.'; render();
+}
+
+/* ---------- словари ---------- */
+async function viewDicts(){
+  if(!S.dicts){ $('#main').innerHTML = `<h1>Словари</h1><p class="lead">Загрузка…</p>`; S.dicts = await api('/api/dicts'); if(S.view !== 'dicts') return; }
+  const d = S.dicts;
+  $('#main').innerHTML = `<h1>Словари</h1>
+  <p class="lead">Правила, которые помогают программе узнавать названия без ваших подсказок.</p>${alertHtml()}
+  <div class="card"><b>Синонимы: сокращения и старые названия</b>
+    <p class="hint">Одна строка — одно правило: <b>основное = вариант; вариант</b>. Пример: «Дубрава Мебель = Кедровмебель» — и все названия со словом «Кедровмебель» найдутся сами. Слишком короткие и общие сокращения лучше не добавлять: они могут совпасть с чужим названием.</p>
+    ${isAdmin() ? `<div class="row" style="margin-bottom:8px"><button class="btn small" id="dImpBtn">Добавить из Excel…</button>
+      <span class="hint" style="margin:0">Столбцы «Основное» и «Другое написание» (несколько вариантов — через «;»). Если есть столбец «Брать?» — берутся строки с «да». Подходит «Словарь — заготовка.xlsx».</span>
+      <input type="file" id="dImp" accept=".xlsx,.xlsm" class="hide"></div>` : ''}
+    <textarea id="dSyn" rows="12">${esc(d.synonyms.map(g => g.main + ' = ' + g.alts.join('; ')).join('\n'))}</textarea></div>
+  <div class="card"><b>Формы организаций</b>
+    <p class="hint">Не влияют на сравнение: «АО Ромашка» и «Ромашка, ООО» считаются одним названием. Через пробел.</p>
+    <textarea id="dForms" rows="2">${esc(d.stopwords.forms.join(' '))}</textarea></div>
+  <div class="card"><b>Служебные слова</b>
+    <p class="hint">Тоже не влияют на сравнение: «филиал», «ОП», «в г.» и т. п. Через пробел.</p>
+    <textarea id="dService" rows="3">${esc(d.stopwords.service.join(' '))}</textarea></div>
+  ${isAdmin() ? '<div class="row"><button class="btn primary" id="dSave">Сохранить словари</button><span class="hint" style="margin:0">Перед сохранением делается резервная копия данных.</span></div>' : '<div class="note">Менять словари могут администраторы.</div>'}`;
+}
+// правила из Excel добавляются в поле синонимов (не сохраняются, пока не нажать «Сохранить словари»)
+async function importDicts(file){
+  S.error = ''; S.notice = '';
+  try{
+    const info = await uploadFile(file);
+    const r = await api('/api/dicts/parse', {id:info.id});
+    const parse = txt => txt.split(/\r?\n/).map(l => l.split('=')).filter(p => p.length === 2 && p[0].trim())
+      .map(p => ({main:p[0].trim(), alts:p[1].split(';').map(a => a.trim()).filter(Boolean)}));
+    const norm = v => v.toLowerCase().replace(/ё/g, 'е').replace(/[^a-zа-я0-9+]+/g, ' ').trim();
+    const groups = parse($('#dSyn').value), by = {};
+    groups.forEach(g => by[norm(g.main)] = g);
+    let rules = 0, alts = 0;
+    for(const g of r.groups){
+      let cur = by[norm(g.main)];
+      if(!cur){ cur = by[norm(g.main)] = {main:g.main, alts:[]}; groups.push(cur); rules++; }
+      const have = new Set([norm(cur.main), ...cur.alts.map(norm)]);
+      for(const a of g.alts) if(!have.has(norm(a))){ cur.alts.push(a); have.add(norm(a)); alts++; }
+    }
+    const kept = groups.filter(g => g.alts.length);
+    S.dicts.synonyms = kept;
+    const sheets = r.sheets.map(x => `«${x.sheet}»: ${x.rules}`).join(', ');
+    S.notice = r.groups.length
+      ? `Из файла прочитано правил: ${r.groups.length} (${sheets}). Добавлено новых правил: ${rules}, новых вариантов: ${alts}. Проверьте поле синонимов и нажмите «Сохранить словари» — до этого ничего не сохранено.`
+      : 'В файле не нашлось правил: нужны столбцы «Основное» и «Другое написание», а если есть «Брать?» — строки с «да».';
+    if(r.skipped.length) S.notice += ` Пропущены листы со столбцом ID (похоже на таблицу соответствий — её загружают в «Справочнике»): ${r.skipped.join(', ')}.`;
+    render();
+  }catch(e){ S.error = e.message; render(); }
+}
+async function saveDicts(){
+  const synonyms = $('#dSyn').value.split('\n').map(l => l.split('=')).filter(p => p.length === 2 && p[0].trim())
+    .map(p => ({main:p[0].trim(), alts:p[1].split(';').map(a => a.trim()).filter(Boolean)}));
+  const split = id => $(id).value.split(/[\s,;]+/).filter(Boolean);
+  try{
+    const r = await api('/api/dicts/save', {synonyms, stopwords:{forms:split('#dForms'), service:split('#dService')}});
+    S.dicts = null; await loadBase(); S.error = ''; S.notice = `Словари сохранены: правил синонимов — ${r.synonyms}, служебных слов — ${r.stopwords}.`; render();
+  }catch(e){ S.error = e.message; render(); }
+}
+
+/* ---------- загрузка структуры и таблицы соответствий ---------- */
+const IMP = {
+  pairs:{title:'Загрузка таблицы соответствий', fields:[['variant','Вариант написания (как в файлах)',1],['code','ID',1],['name','Наименование',1],['abbr','Аббревиатура',0]],
+    lead:'Ваша таблица для дашборда: вариант написания → ID → наименование → аббревиатура. ID и аббревиатуры сохранятся; наименования потом сверятся со структурой компании.'},
+  structure:{title:'Загрузка структуры компании', fields:[['l1','Уровень 1',0],['l2','Уровень 2',0],['l3','Уровень 3 (организации)',0],['l4','Уровень 4 (филиалы)',0]],
+    lead:'Выгрузка структуры компании: уровни иерархии в столбцах. Укажите, какой столбец — какой уровень (названия столбцов могут быть любыми). После загрузки программа покажет, что изменилось, и спросит про переименования.'}};
+function guessCols(hdr, mode){
+  const find = (...keys) => { const i = hdr.findIndex(h => keys.some(k => h.toLowerCase().includes(k))); return i < 0 ? 0 : i + 1; };
+  if(mode === 'structure'){
+    const saved = (S.state.structure_cols || []);
+    const c = {l1:0, l2:0, l3:0, l4:0};
+    const lv = hdr.map((h, i) => [h.toLowerCase(), i + 1]).filter(([h]) => /lvl|уров|podr|level|иерарх/.test(h));
+    ['l1','l2','l3','l4'].forEach((k, j) => { if(lv[j]) c[k] = lv[j][1]; });
+    if(saved.length) saved.forEach((name, j) => { const i = hdr.indexOf(name); if(i >= 0 && j < 4) c['l' + (j + 1)] = i + 1; });
+    return c;
+  }
+  const c = {code:find('id','код'), name:find('полное','эталон'), abbr:find('аббр','кратк','сокращ')};
+  const i = hdr.findIndex((h, k) => h && ![c.code, c.name, c.abbr].includes(k + 1)); c.variant = i < 0 ? 0 : i + 1;
+  if(!c.name) c.name = find('наименование','название');
+  return c;
+}
+async function startImport(mode, file){
+  S.busy = 'Читаю файл: ' + file.name; S.error = ''; render();
+  try{
+    const info = await uploadFile(file);
+    const sh = info.sheets[0];
+    S.imp = {mode, info, sheet:0, header_row:sh.header_row, cols:guessCols(sh.rows[sh.header_row - 1] || [], mode), replace:false};
+    S.busy = ''; go('import');
+  }catch(e){ S.busy = ''; S.error = e.message; render(); }
+}
+function viewImport(){
+  const m = S.imp; if(!m) return go('orgs');
+  const cfg = IMP[m.mode], sh = m.info.sheets[m.sheet], hdr = sh.rows[m.header_row - 1] || [];
+  const used = Object.values(m.cols);
+  const ready = m.mode === 'structure' ? used.some(v => v > 0) : cfg.fields.every(([k, , req]) => !req || m.cols[k] > 0);
+  $('#main').innerHTML = `<h1>${cfg.title}</h1><p class="lead">${cfg.lead}</p>
+  ${alertHtml()}
+  <div class="card"><div class="row"><b class="grow">${esc(m.info.name)}</b>
+    <label class="f">Лист<select data-imp="sheet">${m.info.sheets.map((s, i) => `<option value="${i}" ${i === m.sheet ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select></label>
+    <label class="f">Строка заголовков<input type="number" min="1" max="14" style="width:90px" data-imp="header_row" value="${m.header_row}"></label></div>
+    <div class="row" style="margin-top:12px">${cfg.fields.map(([k, label, req]) => `<label class="f">${label}${req ? ' *' : ''}<select data-impcol="${k}"><option value="0">— нет —</option>${hdr.map((h, i) => `<option value="${i + 1}" ${m.cols[k] === i + 1 ? 'selected' : ''}>${esc(h || 'Столбец ' + (i + 1))}</option>`).join('')}</select></label>`).join('')}</div>
+    <div class="scroll"><table class="pv">${sh.rows.map((r, ri) => `<tr class="${ri + 1 === m.header_row ? 'hdr' : ri + 1 < m.header_row ? 'above' : ''}"><td class="n">${ri + 1}</td>${r.map((v, ci) => `<td class="${used.includes(ci + 1) ? 'sel' : ''}">${esc(v)}</td>`).join('')}</tr>`).join('')}</table></div>
+    ${m.mode === 'pairs' ? `<p style="margin:14px 0 0"><label><input type="checkbox" id="impReplace" ${m.replace ? 'checked' : ''}> Начать с чистого листа: очистить справочник и память перед загрузкой (иначе пары добавятся к текущим)</label></p>` : ''}
+  </div>
+  <div class="row"><button class="btn primary" id="impRun" ${ready && !S.busy ? '' : 'disabled'}>${S.busy ? (m.mode === 'structure' ? 'Сверяю… большая структура — до минуты' : 'Загружаю…') : m.mode === 'structure' ? 'Сверить со справочником →' : 'Загрузить'}</button><button class="btn" data-view="orgs">Отмена</button>
+    <span class="hint" style="margin:0">${m.mode === 'structure' ? 'На этом шаге ничего не сохраняется — сначала вы увидите, что изменится.' : 'Перед загрузкой делается резервная копия данных. Исходный файл не изменяется.'}</span></div>`;
+}
+async function runImport(){
+  const m = S.imp;
+  S.busy = m.mode === 'structure' ? 'Сверяю структуру со справочником…' : 'Загружаю…'; S.error = ''; render();
+  try{
+    if(m.mode === 'structure'){
+      const cols = ['l1','l2','l3','l4'].map(k => m.cols[k] || 0);
+      const r = await api('/api/structure/plan', {id:m.info.id, sheet:m.info.sheets[m.sheet].name, header_row:m.header_row, cols});
+      startPlan(r);
+      S.busy = ''; S.imp = null; go('update');
+      return;
+    }
+    let confirmWord = '';
+    if(m.replace && S.state.shared){
+      confirmWord = prompt(`Справочник и память в ОБЩЕЙ папке будут очищены — у всех сотрудников.\nПеред этим делается резервная копия.\n\nЧтобы продолжить, введите слово ОЧИСТИТЬ:`) || '';
+      if(confirmWord.trim().toUpperCase() !== 'ОЧИСТИТЬ'){ S.busy = ''; S.error = 'Загрузка отменена: слово ОЧИСТИТЬ не введено. Данные не изменены.'; return render(); }
+    }
+    const r = await api('/api/import-pairs', {id:m.info.id, sheet:m.info.sheets[m.sheet].name, header_row:m.header_row, cols:m.cols, replace:m.replace, confirm:confirmWord});
+    await loadBase();
+    const parts = [`Загружено вариантов написания: ${r.pairs || 0} (новых или изменённых: ${r.pairs_new || 0})`, `организаций с ID: ${r.orgs_added || 0}`];
+    if(r.no_code) parts.push(`строк без ID пропущено: ${r.no_code}`);
+    if(r.conflicts) parts.push(`один вариант с разными ID (взят последний): ${r.conflicts}`);
+    S.busy = ''; S.imp = null;
+    go('orgs', parts.join('; ') + '. Теперь загрузите структуру — программа сверит с ней наименования.');
+  }catch(e){ S.busy = ''; S.error = e.message; render(); }
+}
+async function exportData(what){
+  try{
+    const r = await api('/api/export-data', {what});
+    const a = document.createElement('a');        // сразу скачиваем файл на компьютер пользователя
+    a.href = '/api/download?name=' + encodeURIComponent(r.name); a.download = r.name;
+    document.body.appendChild(a); a.click(); a.remove();
+    S.notice = `Файл «${r.name}» скачан в папку «Загрузки». Копия также лежит в папке «Результаты» программы.`; S.error = ''; render(); }
+  catch(e){ S.error = e.message; render(); }
+}
+
+/* ---------- сверка со структурой (обновление) ---------- */
+const PLAN_TEXT = {same:'Без изменений', moved:'Перенесено', auto:'Нашлось', suggest:'Похоже на переименование', none:'Пары нет'};
+function startPlan(r){
+  const ctx = makeCtx(r.nodes);
+  r.proposals.forEach(p => {
+    p.action = p.nid ? 'link' : null;                 // «пары нет»: решит человек — сейчас или в досверке
+    p.confirmed = p.status !== 'suggest' && p.status !== 'none';
+  });
+  S.plan = {...r, ctx};
+}
+function planOldHtml(p){
+  const where = p.kind === 'pending' ? 'из таблицы соответствий' : (p.old_path ? p.old_path.slice(0, -1).join(' → ') : '');
+  return `<span class="org"><b>ID ${esc(p.code)}</b> · ${esc(p.name)}<small>${esc(p.abbr || '')}${where ? ' · ' + esc(where) : ''}</small></span>`;
+}
+function planNewHtml(p){
+  if(p.action === 'external') return '<span class="org none">Сторонняя организация (не из структуры)</span>';
+  if(p.action === 'missing') return '<span class="org none">Нет в новой структуре — ID сохранится с пометкой</span>';
+  if(!p.action) return '<span class="org none">Пары нет — решите сейчас или позже, в досверке</span>';
+  return chainHtml(p.nid, S.plan.ctx, p.nid, false) + (p.merge_with.length ? `<div class="hint" style="margin:4px 0 0">Тот же узел выбран и для ID ${p.merge_with.join(', ')} — останется меньший ID, варианты написания объединятся.</div>` : '');
+}
+function recomputeMerges(){
+  const by = {};
+  S.plan.proposals.forEach(p => { if(p.action === 'link') (by[p.nid] ||= []).push(p.code); });
+  S.plan.proposals.forEach(p => { const c = p.action === 'link' ? by[p.nid] : []; p.merge_with = c.length > 1 ? c.filter(x => x !== p.code) : []; });
+}
+function viewUpdate(){
+  const P = S.plan; if(!P) return go('orgs');
+  recomputeMerges();
+  const ps = P.proposals;
+  const need = ps.filter(p => (p.status === 'suggest' || p.status === 'none') ).sort(byCode);
+  const sim = need.filter(p => p.status === 'suggest'), nopair = need.filter(p => p.status === 'none');
+  const simOpen = sim.filter(p => !p.confirmed).length;
+  const unconfirmed = ps.filter(p => !p.confirmed).length;
+  const linkedNids = new Set(ps.filter(p => p.action === 'link').map(p => p.nid));
+  // новые — те, кого не было в прежней структуре ни под каким ID (сравниваем по названию)
+  const known = new Set(MAIN.list.filter(e => e.kind === 'structure').map(e => e.name.toLowerCase()));
+  const fresh = P.nodes.filter(n => !linkedNids.has(n.nid) && n.plv[n.plv.length - 1] >= 3 && !known.has(n.name.toLowerCase()));
+  const lv = Object.entries(P.levels).sort().map(([k, v]) => `ур. ${k}: ${v}`).join(', ');
+  const cnt = s => ps.filter(p => p.status === s).length;
+  const row = (p, i) => `<tr><td style="width:32%">${planOldHtml(p)}</td><td>${planNewHtml(p)}</td>
+    <td style="width:26%"><div class="acts">
+      ${p.nid && !p.confirmed && p.action === 'link' ? `<button class="btn small ok" data-pok="${i}">✓ Верно</button>` : ''}
+      <button class="btn small" data-ppick="${i}">Выбрать…</button>
+      ${p.kind === 'pending' ? `<button class="btn small ghost" data-pext="${i}">Сторонняя</button>` : `<button class="btn small ghost" data-pmiss="${i}">Нет в структуре</button>`}
+    </div></td></tr>`;
+  const table = (list, empty) => list.length ? `<table class="tree">${list.map(p => row(p, ps.indexOf(p))).join('')}</table>` : `<div class="empty">${empty}</div>`;
+  $('#main').innerHTML = `<h1>Сверка со структурой</h1>
+  <p class="lead">В новой структуре ${P.nodes.length} узлов (${lv}). Ниже — что станет с организациями, у которых уже есть ID. Пока вы не нажмёте «Применить», ничего не сохраняется.</p>
+  ${alertHtml()}
+  <div class="stats">
+    <div class="stat ok"><div class="v">${cnt('same')}</div><div class="l">без изменений</div></div>
+    <div class="stat ok"><div class="v">${cnt('moved') + cnt('auto')}</div><div class="l">нашлись сами (в т. ч. перенесённые в другую группу)</div></div>
+    <div class="stat warn"><div class="v">${need.length}</div><div class="l">нужно ваше решение</div></div>
+    <div class="stat"><div class="v">${fresh.length}</div><div class="l">новых организаций и филиалов (ID появится, когда встретятся в файлах)</div></div>
+  </div>
+  <div class="card"><h2>Нужно ваше решение</h2>
+    <p class="hint">Можно решить сейчас или нажать «Применить» — нерешённые строки уйдут в <b>досверку</b>: ID сохранятся, а сверять можно постепенно, по одной строке, хоть через неделю.</p>
+    ${need.length ? '' : '<div class="empty">Всё сопоставилось само.</div>'}
+    ${sim.length ? `<details class="fl" open><summary>Похоже на … · ${sim.length}${simOpen ? ` <small>не подтверждено: ${simOpen}</small>` : ''}</summary>
+      <div class="row" style="padding:0 14px 10px"><span class="hint grow" style="margin:0">Программа предлагает узел. Проверьте цепочку: неверное исправьте через «Выбрать…», остальное подтвердите разом.</span>${simOpen ? `<button class="btn small" id="pokAll">Подтвердить все похожие (${simOpen})</button>` : ''}</div>
+      ${table(sim, '')}</details>` : ''}
+    ${nopair.length ? `<details class="fl" open><summary>Пары нет · ${nopair.length}</summary>
+      <p class="hint" style="padding:0 14px">Найдите организацию через «Выбрать…» (если её переименовали до неузнаваемости), либо отметьте как стороннюю или исчезнувшую.</p>
+      ${table(nopair, '')}</details>` : ''}</div>
+  <div class="card"><details><summary>Нашлись сами: ${cnt('auto') + cnt('moved')} — можно проверить</summary>${table(ps.filter(p => p.status === 'auto' || p.status === 'moved'), 'Нет')}</details>
+    <details><summary>Без изменений: ${cnt('same')}</summary>${table(ps.filter(p => p.status === 'same'), 'Нет')}</details>
+    <details><summary>Новые организации и филиалы: ${fresh.length}</summary>${fresh.length ? `<table class="tree">${fresh.slice(0, 300).map(n => `<tr><td>${chainHtml(n.nid, P.ctx, null, false)}</td></tr>`).join('')}</table>` : '<div class="empty">Нет</div>'}</details></div>`;
+  $('#foot').innerHTML = `<div class="foot"><div class="in">
+    <span class="grow">${unconfirmed ? `Не решено: ${unconfirmed} — после «Применить» они уйдут в досверку.` : 'Все решения приняты.'} Перед применением делается резервная копия данных.</span>
+    <button class="btn" data-view="orgs">Отмена</button>
+    <button class="btn primary" id="planApply">Применить</button></div></div>`;
+}
+function planPick(i){
+  const p = S.plan.proposals[i], ctx = S.plan.ctx;
+  openPicker({sub:`ID ${p.code} · ${p.kind === 'pending' ? 'из таблицы соответствий' : 'было в структуре'}`, title:p.name, ctx,
+    cands:(p.candidates || []).filter(n => ctx.byNid[n]).map(n => ({nid:n, pc:''})), suggested:p.nid, noAdd:true,
+    noneLabel:p.kind === 'pending' ? 'Сторонняя организация' : 'Нет в новой структуре',
+    onChoose:v => { if(v === 'none'){ p.action = p.kind === 'pending' ? 'external' : 'missing'; p.nid = null; } else { p.action = 'link'; p.nid = v; } p.confirmed = true; render(); }});
+}
+// ID сортируем как числа: 2, 10, 129 (а не 10, 129, 2)
+const byCode = (a, b) => typeof a.code === 'number' && typeof b.code === 'number' ? a.code - b.code
+  : String(a.code).localeCompare(String(b.code), 'ru', {numeric:true});
+
+/* ---------- досверка структуры: отложенные строки, по одной ---------- */
+async function openTodo(notice = ''){
+  try{
+    S.todo = (await api('/api/structure/todo')).items;
+    S.todoSel = {};
+    S.todo.forEach(t => { if(t.status === 'suggest' && t.nid && MAIN.byNid[t.nid]) S.todoSel[t.code] = {action:'link', nid:t.nid}; });
+    go('todo', notice);
+  }catch(e){ S.error = e.message; render(); }
+}
+const todoItem = code => S.todo.find(t => String(t.code) === String(code));
+function todoNewHtml(t){
+  const sel = S.todoSel[t.code];
+  if(!sel) return '<span class="org none">Не выбрано — нажмите «Выбрать…»' + (t.was === 'pending' ? ' или «Сторонняя»' : ' или «Нет в структуре»') + '</span>';
+  if(sel.action === 'external') return '<span class="org none">Сторонняя организация (не из структуры)</span>';
+  if(sel.action === 'missing') return '<span class="org none">Нет в новой структуре — ID сохранится с пометкой</span>';
+  return MAIN.byNid[sel.nid] ? chainHtml(sel.nid, MAIN, t.nid === sel.nid ? sel.nid : null, false) : '<span class="org none">Узел не найден — выберите заново</span>';
+}
+function viewTodo(){
+  const list = (S.todo || []).slice().sort(byCode);
+  const sim = list.filter(t => t.status === 'suggest'), nopair = list.filter(t => t.status !== 'suggest');
+  const ready = sim.filter(t => S.todoSel[t.code]).length;
+  const row = t => `<tr><td style="width:32%"><span class="org"><b>ID ${esc(t.code)}</b> · ${esc(t.name)}<small>${esc(t.abbr || '')}${t.abbr ? ' · ' : ''}${t.was === 'pending' ? 'из таблицы соответствий' : 'было: ' + esc((t.old_path || []).slice(0, -1).join(' → '))}</small></span></td>
+    <td>${todoNewHtml(t)}</td>
+    <td style="width:30%"><div class="acts">
+      <button class="btn small" data-tpick="${esc(t.code)}">Выбрать…</button>
+      <button class="btn small ghost" data-tnone="${esc(t.code)}">${t.was === 'pending' ? 'Сторонняя' : 'Нет в структуре'}</button>
+      <button class="btn small primary" data-tapply="${esc(t.code)}" ${S.todoSel[t.code] && !S.busy ? '' : 'disabled'}>Применить</button>
+    </div></td></tr>`;
+  const table = l => `<table class="tree">${l.map(row).join('')}</table>`;
+  $('#main').innerHTML = `<h1>Досверка структуры</h1>
+  <p class="lead">Организации, решение по которым отложено при загрузке структуры. Их ID сохранены и продолжают находиться в файлах. Выберите вариант и нажмите «Применить» в строке — решение сохранится сразу, строка исчезнет. Можно закрыть программу и продолжить в другой день.</p>
+  ${alertHtml()}
+  ${!list.length ? '<div class="card empty">Досверять нечего — всё решено.</div>' : ''}
+  ${sim.length ? `<details class="card fl" open><summary>Похоже на … · осталось ${sim.length}</summary>
+    <div class="row" style="padding:0 14px 10px"><span class="hint grow" style="margin:0">Программа предлагает узел (выделен пунктиром). Неверное исправьте через «Выбрать…», остальное можно применить разом.</span>${ready ? `<button class="btn small primary" id="tApplyAll" ${S.busy ? 'disabled' : ''}>Применить все похожие (${ready})</button>` : ''}</div>
+    ${table(sim)}</details>` : ''}
+  ${nopair.length ? `<details class="card fl" open><summary>Пары нет · осталось ${nopair.length}</summary>
+    <p class="hint" style="padding:0 14px">Программа не нашла похожего узла. Найдите организацию через «Выбрать…» — поиск идёт по всему справочнику, — или отметьте её. Здесь только по одной строке: «все в сторонние» — ошибка, которую потом трудно заметить.</p>
+    ${table(nopair)}</details>` : ''}`;
+  $('#foot').innerHTML = `<div class="foot"><div class="in"><span class="grow">Осталось: ${list.length}. Каждое «Применить» сохраняется сразу.</span>
+    <button class="btn" data-view="orgs">К справочнику</button></div></div>`;
+}
+function todoPick(code){
+  const t = todoItem(code); if(!t) return;
+  const sel = S.todoSel[t.code];
+  openPicker({sub:`ID ${t.code} · ${t.was === 'pending' ? 'из таблицы соответствий' : 'было в структуре'}`, title:t.name, ctx:MAIN,
+    cands:(t.candidates || []).filter(n => MAIN.byNid[n]).map(n => ({nid:n, pc:''})), suggested:sel && sel.nid || t.nid, noAdd:true,
+    noneLabel:t.was === 'pending' ? 'Сторонняя организация' : 'Нет в новой структуре',
+    onChoose:v => { S.todoSel[t.code] = v === 'none' ? {action:t.was === 'pending' ? 'external' : 'missing'} : {action:'link', nid:v}; render(); }});
+}
+async function todoApply(codes){
+  const decisions = codes.map(c => { const t = todoItem(c), sel = S.todoSel[t.code]; return {code:t.code, action:sel.action, nid:sel.nid || null}; });
+  S.busy = 'Сохраняю…'; S.error = ''; render();
+  try{
+    const r = await api('/api/structure/resolve', {decisions});
+    await loadBase();
+    const keep = S.todoSel;
+    S.todo = (await api('/api/structure/todo')).items; S.busy = '';
+    S.todoSel = {}; S.todo.forEach(t => { if(keep[t.code]) S.todoSel[t.code] = keep[t.code]; });
+    const extra = [r.renamed.length ? `старые названия сохранены в памяти: ${r.renamed.length}` : '', r.merged.length ? `объединено ID: ${r.merged.map(([a, b]) => a + ' → ' + b).join(', ')}` : ''].filter(Boolean).join('; ');
+    if(!r.left){ S.orgFilter = 'ids'; return go('orgs', 'Досверка структуры завершена.' + (extra ? ' ' + extra + '.' : '')); }
+    S.notice = `Применено: ${r.done}. Осталось: ${r.left}.` + (extra ? ' ' + extra + '.' : ''); render();
+  }catch(e){ S.busy = ''; S.error = e.message; render(); }
+}
+
+/* ---------- перепривязка ID к другому узлу (из карточки справочника) ---------- */
+function relinkStart(){
+  const o = FORM.org; closeModal();
+  openPicker({sub:`ID ${o.code} · перепривязка к узлу структуры`, title:o.name, ctx:MAIN, cands:[], suggested:null, noAdd:true, noNone:true,
+    onChoose:async v => {
+      const n = MAIN.byNid[v];
+      if(!n || n.kind !== 'structure'){ S.error = 'Выберите узел структуры — организацию или подразделение из файла структуры.'; return render(); }
+      if(n.nid === o.nid) return;
+      const live = o.kind === 'structure' && o.active !== false;
+      const msg = `ID ${o.code} перейдёт к «${n.name}». Написания из памяти останутся за этим ID.\n`
+        + (live ? `Прежний узел «${o.name}» останется в структуре, но без ID.` : `Запись «${o.name}» исчезнет из справочника — её ID будет у выбранного узла.`)
+        + (n.code != null && n.code !== o.code ? `\nУ выбранного узла уже есть ID ${n.code} — ID объединятся, останется меньший.` : '')
+        + '\n\nПерепривязать?';
+      if(!confirm(msg)) return;
+      try{ const r = await api('/api/org/relink', {nid:o.nid, to:v}); await loadBase(); S.notice = `ID ${o.code} привязан к «${n.name}»` + (r.merged ? `; объединено: ${r.merged[0]} → ${r.merged[1]}` : '') + '.'; render(); }
+      catch(e){ S.error = e.message; render(); }
+    }});
+}
+
+async function applyPlan(){
+  const ps = S.plan.proposals;
+  const unconfirmed = ps.filter(p => !p.confirmed).length;
+  if(unconfirmed && !confirm(`Не решено: ${unconfirmed}.\nСтруктура и принятые решения сохранятся, а эти строки уйдут в досверку — её можно пройти позже, по одной строке.\n\nПрименить?`)) return;
+  S.busy = 'Применяю…'; render();
+  try{
+    const r = await api('/api/structure/apply', {decisions:ps.map(p => p.confirmed && p.action
+      ? {code:p.code, action:p.action, nid:p.nid}
+      : {code:p.code, action:'defer', status:p.status, nid:p.nid, candidates:p.candidates || []})});
+    S.plan = null; await loadBase(); S.busy = '';
+    const parts = [`Структура загружена: ${r.nodes} узлов, из них с ID: ${r.linked}`];
+    if(r.renamed.length) parts.push(`переименований: ${r.renamed.length} (старые названия сохранены в памяти)`);
+    if(r.merged.length) parts.push(`объединено ID: ${r.merged.map(([a, b]) => a + ' → ' + b).join(', ')}`);
+    if(r.externals) parts.push(`сторонних: ${r.externals}`);
+    if(r.missing) parts.push(`нет в новой структуре: ${r.missing}`);
+    if(r.todo){ parts.push(`в досверку: ${r.todo}`); return openTodo(parts.join('; ') + '.'); }
+    S.orgFilter = 'ids'; go('orgs', parts.join('; ') + '.');
+  }catch(e){ S.busy = ''; S.error = e.message; render(); }
+}
+
+/* ---------- события ---------- */
+// Скачивание: сначала проверяем, что файл ещё лежит в «Результатах» —
+// иначе браузер покажет непонятное «Файл недоступен на сайте»
+document.addEventListener('click', async e => {
+  const a = e.target.closest('a[href^="/api/download"]');
+  if(!a) return;
+  if(a.dataset.checked){ delete a.dataset.checked; return; }
+  e.preventDefault();
+  try{
+    const r = await api('/api/check', {name:new URL(a.href).searchParams.get('name') || ''});
+    if(r.missing.length){
+      if(CMP) closeCompare();
+      S.error = (r.missing.length === 1 ? `Файла «${r.missing[0]}» уже нет` : `Файлов (${r.missing.length}) уже нет`)
+        + ' в папке «Результаты» — возможно, папку очистили. Чтобы получить файлы снова, на шаге «Проверка» нажмите «Сохранить результат».';
+      return render();
+    }
+  }catch(err){}
+  a.dataset.checked = '1'; a.click();
+}, true);
+document.addEventListener('click', async e => {
+  const t = e.target.closest('button, td[data-col]');
+  if(!t) { if(e.target.id === 'mwrap') closeModal(); return; }
+  const d = t.dataset;
+  if(d.view) return go(d.view);
+  if(t.id === 'choose') return $('#fileInput').click();
+  if(t.id === 'demo'){ S.busy = 'Открываю учебный пример…'; render();
+    try{ S.files = []; (await api('/api/demo', {})).forEach(addFile); }catch(err){ S.error = err.message; } S.busy=''; return render(); }
+  if(d.remove !== undefined){ S.files.splice(+d.remove, 1); return render(); }
+  if(t.tagName === 'TD' && d.col){ const f = S.files[+d.file]; if(t.parentElement.classList.contains('hdr')){ f.col = +d.col; render(); } return; }
+  if(t.id === 'match') return doMatch();
+  if(d.filter){ S.filter = d.filter; S.page = 0; return render(); }
+  if(d.page){ S.page += +d.page; return render(); }
+  if(d.ok !== undefined) return decide(+d.ok, S.items[+d.ok].choice);
+  if(d.none !== undefined) return decide(+d.none, 'none');
+  if(d.undo !== undefined){ const it = S.items[+d.undo]; it.done = false; it.origin = null; return render(); }
+  if(d.pick !== undefined) return pickItem(+d.pick);
+  if(d.choose !== undefined && PICK){ const p = PICK; closeModal(); return p.onChoose(d.choose); }
+  if(t.id === 'addOrg'){ const p = PICK; return openOrgForm({name:p.addName, onSaved:nid => p.onChoose(nid)}); }
+  if(t.id === 'newOrg') return openOrgForm({});
+  if(d.editorg !== undefined) return openOrgForm({org:MAIN.byNid[d.editorg]});
+  if(t.id === 'fSave') return saveOrg();
+  if(t.id === 'fDel') return deleteOrg();
+  if(d.memedit !== undefined) return editMemory(+d.memedit);
+  if(d.memdel !== undefined) return deleteMemory(+d.memdel);
+  if(t.id === 'dSave') return saveDicts();
+  if(t.id === 'connect') return connectData(false);
+  if(t.id === 'showBackups') return loadBackups();
+  if(t.id === 'archiveNow') return archiveNow();
+  if(t.id === 'archiveSave') return saveArchiveDir();
+  if(d.restore !== undefined) return restoreBackup(+d.restore);
+  if(t.id === 'copyData') return connectData(true);
+  if(t.id === 'disconnect'){ try{ S.settings = await api('/api/settings/disconnect', {}); S.dicts = null; await loadBase(); S.notice = 'Работаете с данными на этом компьютере.'; }catch(err){ S.error = err.message; } return render(); }
+  if(t.id === 'addAdmin'){ const n = $('#newAdmin').value.trim(); if(n) return saveAdmins([...(S.settings.admins || []), n]); return; }
+  if(d.deladmin !== undefined){ if(confirm(`Убрать администратора ${d.deladmin}?`)) return saveAdmins(S.settings.admins.filter(a => a !== d.deladmin)); return; }
+  if(d.orgfilter){ S.orgFilter = d.orgfilter; S.notice = ''; return go('orgs'); }
+  if(d.import){ const inp = $('#impInput'); inp.dataset.mode = d.import; inp.value = ''; return inp.click(); }
+  if(d.exp) return exportData(d.exp);
+  if(t.id === 'impRun') return runImport();
+  if(d.pok !== undefined){ S.plan.proposals[+d.pok].confirmed = true; return render(); }
+  if(d.ppick !== undefined) return planPick(+d.ppick);
+  if(d.pext !== undefined){ const p = S.plan.proposals[+d.pext]; p.action = 'external'; p.nid = null; p.confirmed = true; return render(); }
+  if(d.pmiss !== undefined){ const p = S.plan.proposals[+d.pmiss]; p.action = 'missing'; p.nid = null; p.confirmed = true; return render(); }
+  if(t.id === 'planApply') return applyPlan();
+  if(t.id === 'pokAll'){ S.plan.proposals.forEach(p => { if(p.status === 'suggest' && p.nid && p.action === 'link') p.confirmed = true; }); return render(); }
+  if(t.id === 'todoGo') return openTodo();
+  if(t.id === 'updGo') return installUpdate();
+  if(t.id === 'updPublish') return publishUpdate();
+  if(d.tpick !== undefined) return todoPick(d.tpick);
+  if(d.tnone !== undefined){ const it = todoItem(d.tnone); S.todoSel[it.code] = {action:it.was === 'pending' ? 'external' : 'missing'}; return render(); }
+  if(d.tapply !== undefined) return todoApply([d.tapply]);
+  if(t.id === 'tApplyAll'){
+    const codes = S.todo.filter(x => x.status === 'suggest' && S.todoSel[x.code]).map(x => x.code);
+    if(!confirm(`Применить ${codes.length} строк из группы «Похоже на …» так, как выбрано сейчас?\nПроверьте цепочки — решения сохранятся сразу.`)) return;
+    return todoApply(codes);
+  }
+  if(t.id === 'fRelink') return relinkStart();
+  if(t.id === 'mclose') return closeModal();
+  if(t.id === 'bulk'){ S.items.forEach(it => { if(!it.done && it.status === 'likely'){ it.done = true; it.origin = 'user'; } }); return render(); }
+  if(t.id === 'export') return doExport();
+  if(t.id === 'openFolder'){                     // подтверждаем нажатие: окно Проводника может открыться позади
+    const txt = t.textContent;
+    try{ await api('/api/open', {}); t.textContent = '✓ Папка открыта в Проводнике'; }
+    catch(err){ t.textContent = 'Не удалось открыть папку'; S.error = err.message; }
+    return setTimeout(() => { t.textContent = txt; }, 3000);
+  }
+  if(t.id === 'again'){ S.files = []; S.items = []; S.result = null; return go('files'); }
+  if(t.id === 'dImpBtn'){ const inp = $('#dImp'); inp.value = ''; return inp.click(); }
+  if(d.cmp !== undefined) return openCompare(d.cmp);
+  if(t.id === 'cmpClose') return closeCompare();
+  if(d.cmponly !== undefined){ CMP.only = d.cmponly === '1'; CMP.page = 0; CMP.cur = -1; return renderCompare(); }
+  if(d.cmpcols !== undefined){ CMP.all = d.cmpcols === '1'; return renderCompare(); }
+  if(d.cmppage){ CMP.page += +d.cmppage; CMP.cur = -1; return renderCompare(); }
+  if(t.id === 'cmpPrev') return cmpGo(-1);
+  if(t.id === 'cmpNext') return cmpGo(1);
+  if(t.id === 'fold') return setFold(!document.body.classList.contains('folded'));
+  if(t.id === 'quit'){ if(confirm('Остановить программу? Несохранённые решения будут потеряны.')){ await api('/api/shutdown', {}); document.body.innerHTML = '<main><div class="card empty">Программа остановлена. Эту вкладку можно закрыть.</div></main>'; } }
+});
+document.addEventListener('change', e => {
+  const t = e.target, d = t.dataset;
+  if(t.name === 'mode'){ S.mode = t.value; try{ localStorage.setItem('orgmatch-mode', t.value); }catch(err){} return render(); }
+  if(t.id === 'fileInput'){ upload([...t.files]); return; }
+  if(t.id === 'impInput'){ if(t.files[0]) startImport(d.mode, t.files[0]); return; }
+  if(t.id === 'dImp'){ if(t.files[0]) importDicts(t.files[0]); return; }
+  if(t.id === 'impReplace'){ S.imp.replace = t.checked; return render(); }
+  if(d.imp){ const m = S.imp; m[d.imp] = +t.value;
+    if(d.imp === 'sheet') m.header_row = m.info.sheets[m.sheet].header_row;
+    m.cols = guessCols(m.info.sheets[m.sheet].rows[m.header_row - 1] || [], m.mode); return render(); }
+  if(d.impcol){ S.imp.cols[d.impcol] = +t.value; return render(); }
+  if(d.set){ const f = S.files[+d.file]; f[d.set] = +t.value;
+    if(d.set === 'sheet'){ f.header_row = f.sheets[f.sheet].header_row; f.col = f.sheets[f.sheet].col; }
+    if(d.set === 'header_row') f.col = 0;
+    render(); }
+});
+document.addEventListener('input', e => {
+  const t = e.target;
+  if(t.id === 'pq') pickerSearch();
+  if(t.id === 'q' || t.id === 'oq' || t.id === 'mq'){
+    if(t.id === 'q'){ S.q = t.value; S.page = 0; } else if(t.id === 'oq') S.orgQ = t.value; else S.memQ = t.value;
+    const pos = t.selectionStart; S.notice = '';
+    if(t.id === 'mq') drawMemory(); else render();
+    const n = $('#' + t.id); n.focus(); n.setSelectionRange(pos, pos); }
+});
+document.addEventListener('keydown', e => { if(e.key === 'Escape'){ closeModal(); CMP = null; } });
+['dragover','dragleave','drop'].forEach(ev => document.addEventListener(ev, e => {
+  const z = e.target.closest ? e.target.closest('#drop') : null;
+  if(ev === 'drop' || ev === 'dragover') e.preventDefault();
+  if(!z) return;
+  z.classList.toggle('over', ev === 'dragover');
+  if(ev === 'drop') upload([...e.dataTransfer.files]);
+}));
+window.addEventListener('focus', async () => {
+  if(S.busy || $('#modal').innerHTML) return;
+  try{
+    const st = await api('/api/state');
+    if(JSON.stringify(st.update) !== JSON.stringify(S.state.update) && st.version === S.state.version){
+      S.state = st; if(S.view !== 'review') render(); else nav(); }
+    if(st.version !== S.state.version){ await loadBase(); if(S.view === 'memory') S.memory = await api('/api/memory');
+      if(S.view === 'todo') S.todo = (await api('/api/structure/todo')).items;
+      if(S.view !== 'review') render(); else nav(); }
+  }catch(e){}
+});
+loadBase().then(() => loadArchive(true)).then(render).catch(e => { S.error = e.message; S.view = 'settings'; render(); });
+</script>
+</body>
+</html>
